@@ -204,6 +204,53 @@ const options: MDXRemoteProps["options"] = {
   },
 };
 
-export function MDX({ code }: { code: string }) {
-  return <MDXRemote source={code} components={components} options={options} />;
+export function MDX({
+  code,
+  editorialTableLabel,
+}: {
+  code: string;
+  editorialTableLabel?: string;
+}) {
+  // Keep the existing documentation components intact; editorial tables
+  // need wrapping text, visible links and horizontal scrolling on narrow screens.
+  const resolvedComponents: MDXRemoteProps["components"] = editorialTableLabel
+    ? {
+        ...components,
+        table: ({ className, ...props }: React.ComponentProps<"table">) => (
+          <div
+            data-slot="editorial-table-container"
+            role="region"
+            aria-label={editorialTableLabel}
+            tabIndex={0}
+            className="not-prose my-6 max-w-full overflow-x-auto rounded-xl border border-edge focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            <table
+              className={cn(
+                "w-full min-w-[18rem] border-collapse text-left text-sm leading-6 text-foreground",
+                className
+              )}
+              {...props}
+            />
+          </div>
+        ),
+        thead: ({ className, ...props }: React.ComponentProps<"thead">) => (
+          <TableHeader className={cn("bg-muted/50", className)} {...props} />
+        ),
+        th: ({ className, scope = "col", ...props }: React.ComponentProps<"th">) => (
+          <TableHead
+            scope={scope}
+            className={cn("h-auto px-3 py-3 align-top font-semibold whitespace-normal text-foreground", className)}
+            {...props}
+          />
+        ),
+        td: ({ className, ...props }: React.ComponentProps<"td">) => (
+          <TableCell
+            className={cn("px-3 py-3 align-top whitespace-normal wrap-break-word [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4", className)}
+            {...props}
+          />
+        ),
+      }
+    : components;
+
+  return <MDXRemote source={code} components={resolvedComponents} options={options} />;
 }

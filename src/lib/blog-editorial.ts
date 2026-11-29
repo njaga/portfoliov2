@@ -5,6 +5,7 @@ export type EditorialCategory =
   | "journal"
   | "development"
   | "entrepreneurship"
+  | "digital-marketing"
   | "ai"
   | "security"
   | "society";
@@ -20,6 +21,7 @@ export const EDITORIAL_CATEGORIES: EditorialCategory[] = [
   "journal",
   "development",
   "entrepreneurship",
+  "digital-marketing",
   "ai",
   "security",
   "society",
@@ -59,6 +61,7 @@ export const BLOG_TEXT = {
       journal: "Journal de bord",
       development: "Développement",
       entrepreneurship: "Entrepreneuriat",
+      "digital-marketing": "Marketing digital",
       ai: "IA & automatisation",
       security: "Cybersécurité",
       society: "Tech & société",
@@ -97,6 +100,7 @@ export const BLOG_TEXT = {
       journal: "Build journal",
       development: "Development",
       entrepreneurship: "Entrepreneurship",
+      "digital-marketing": "Digital marketing",
       ai: "AI & automation",
       security: "Cybersecurity",
       society: "Tech & society",
@@ -123,6 +127,9 @@ export function getEditorialCategory(
   }
   if (category === "development" || category === "développement") {
     return "development";
+  }
+  if (["digital-marketing", "digital marketing", "marketing digital"].includes(category)) {
+    return "digital-marketing";
   }
   if (category === "business" || category === "entrepreneurship") {
     return "entrepreneurship";

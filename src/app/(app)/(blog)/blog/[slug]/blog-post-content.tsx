@@ -90,7 +90,10 @@ export function BlogPostContent({
           )}
 
           <Prose className="prose-base max-w-none font-sans leading-8 prose-p:leading-8 prose-li:leading-8 prose-headings:scroll-mt-24 prose-blockquote:border-edge prose-blockquote:text-foreground prose-img:rounded-xl prose-pre:overflow-x-auto">
-            <MDX code={post.content} />
+            <MDX
+              code={post.content}
+              editorialTableLabel={locale === "fr" ? "Tableau de l’article, défilement horizontal si nécessaire" : "Article table, scroll horizontally if needed"}
+            />
           </Prose>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-y border-edge py-5">

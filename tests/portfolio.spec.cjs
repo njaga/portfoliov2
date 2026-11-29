@@ -82,3 +82,29 @@ test("Security response headers are enabled", async ({ request }) => {
   expect(response.headers()["x-frame-options"]).toBe("DENY");
   expect(response.headers()["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });
+
+test("Digital marketing category and article tables work in both languages on mobile", async ({ browser }) => {
+  for (const [locale, prefix, label, title] of [
+    ["fr-FR", "", "Marketing digital", "Pourquoi personne ne visite votre site web"],
+    ["en-US", "/en", "Digital marketing", "Why nobody visits your website"],
+  ]) {
+    const context = await browser.newContext({ locale, viewport: { width: 375, height: 812 } });
+    const page = await context.newPage();
+    await page.goto(prefix + "/blog?category=digital-marketing");
+    await expect(page.getByRole("button", { name: label, exact: true })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    await page.goto(prefix + "/blog/pourquoi-personne-ne-visite-votre-site-web");
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page.locator("article header")).toContainText(label);
+    const table = page.locator("article").getByRole("table");
+    await expect(table).toHaveCount(1);
+    await expect(table.getByRole("row")).toHaveCount(8);
+    await expect(table.getByRole("columnheader")).toHaveCount(2);
+    await expect(table.getByRole("link", { name: "Google Search Console", exact: true })).toBeVisible();
+    const wrapper = page.locator('[data-slot="editorial-table-container"]');
+    await expect(wrapper).toBeVisible();
+    await expect(wrapper).toHaveCSS("overflow-x", "auto");
+    expect(await wrapper.evaluate(el => el.getBoundingClientRect().right <= window.innerWidth + 1)).toBeTruthy();
+    await context.close();
+  }
+});
