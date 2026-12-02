@@ -1,6 +1,6 @@
 ---
 title: "PHP est mort. Encore."
-subtitle: "Laravel découvre Rust. Et moi, je me demande si je suis encore développeur PHP."
+subtitle: "Derrière l’arrivée de Laravel Rust, quelque chose de plus intéressant qu’une guerre de langages."
 seoTitle: "Laravel Rust : PHP est-il vraiment menacé ?"
 description: "Laravel Rust est arrivé. Entre performances, intelligence artificielle et avenir de PHP, le regard d'un développeur Laravel au Sénégal."
 shareTitle: "PHP est mort. Encore."
@@ -15,235 +15,156 @@ Il paraît que PHP est mort.
 
 Encore une fois.
 
-À force, je commence à me demander combien de vies possède ce langage.
+Mais cette fois, c'est Taylor Otwell lui-même qui vient perturber la tranquillité des développeurs PHP.
 
-Le plus drôle, c'est que pendant qu'on annonce sa disparition, mes applications continuent de fonctionner, mes clients continuent de m'appeler et mes serveurs continuent de recevoir des requêtes.
+Le 1er décembre 2026, le créateur de Laravel a annoncé la première bêta de Laravel Rust, un framework full-stack fondé sur Axum et Tokio.
 
-Mais cette fois, la nouvelle vient d'un endroit un peu particulier.
+J'ai surtout voulu comprendre ce qui se cachait derrière ce chiffre : 18 fois plus de débit.
 
-Laravel.
+## Sous le capot
 
-Le 1er décembre 2026, Taylor Otwell, son créateur, a annoncé la première version bêta de Laravel Rust.
+Laravel Rust n'est pas une réécriture de Laravel PHP. Les deux frameworks continueront à évoluer en parallèle.
 
-Et forcément, quand on a passé plusieurs années à construire des applications avec Laravel et PHP, on ne peut pas faire semblant de ne pas avoir vu passer l'information.
+Avec PHP-FPM, un worker traite une requête à la fois. OPcache évite de recompiler systématiquement les scripts, mais l'application est normalement réinitialisée entre les requêtes. Octane améliore déjà ce modèle en conservant le framework en mémoire.
 
-## Il fallait bien que ça arrive
+Laravel Rust adopte une autre approche : un runtime asynchrone qui multiplexe les tâches. Lorsqu'une opération d'entrée-sortie est en attente, Tokio peut faire progresser d'autres tâches sur les mêmes threads.
 
-J'aime Laravel.
+Les opérations bloquantes, elles, doivent être isolées pour ne pas immobiliser les threads du runtime. L'asynchronisme ne rend pas un calcul intensif plus rapide par magie.
 
-Pas particulièrement parce qu'il est écrit en PHP.
+La compilation native et la réduction de certains coûts d'exécution comptent également. Le gain ne vient donc pas du seul remplacement de PHP par Rust.
 
-J'aime sa manière d'organiser les choses. Sa documentation. Son écosystème. Cette sensation de pouvoir passer d'une idée à une application fonctionnelle sans devoir prendre cinquante décisions techniques avant d'écrire la première ligne de code.
+Et une base de données saturée reste une base de données saturée. Même lorsqu'on lui parle en Rust.
 
-L'authentification ? On sait faire.
+## Dix-huit fois. Vraiment ?
 
-Les migrations ? Aussi.
+Le [benchmark officiel](https://laravel.com/blog/laravel-rust-benchmark) compare deux API de lecture sur des instances identiques de 1 vCPU et 4 Gio, avec MySQL dédié. La charge monte de 1 à 2 000 requêtes par seconde en vingt minutes, sans cache en périphérie.
 
-Les files d'attente, les notifications, les tâches planifiées, les API ?
-
-On connaît la maison.
-
-Au bout de quelques années, on ne réfléchit même plus à certains mécanismes. On se concentre sur ce qu'on veut construire.
-
-Et voilà que cette maison décide de construire une deuxième maison.
-
-En Rust.
-
-## Dix-huit fois
-
-C'est le chiffre qui attire l'attention.
-
-Dans ses propres benchmarks, l'équipe Laravel a mesuré 1 774 requêtes réussies par seconde pour Laravel Rust, contre 97 pour Laravel PHP, dans leurs meilleures fenêtres respectives de dix secondes sans échec HTTP.
-
-Sur la même plateforme d'hébergement, avec une application simple et deux points d'accès en lecture seule.
+Et contrairement à ce que l'on pourrait croire, PHP était déjà optimisé : Laravel 13, PHP 8.5, Octane et FrankenPHP.
 
 | Indicateur | Laravel PHP | Laravel Rust |
 |---|---:|---:|
-| Meilleur débit mesuré sans échec HTTP | 97 req/s | 1 774 req/s |
-| CPU à 50 requêtes/s | 52,4 % | 4,2 % |
-| Mémoire à 50 requêtes/s | 134 Mo | 16 Mo |
-| Latence médiane à 50 requêtes/s | 78 ms | 62 ms |
+| Meilleur débit sans échec HTTP | 97 req/s | 1 774 req/s |
+| Latence p95 à ce débit | 2 634 ms | 112 ms |
+| CPU à 50 req/s | 52,4 % | 4,2 % |
+| RAM à 50 req/s | 134 Mio | 16 Mio |
+| Latence médiane à 50 req/s | 78 ms | 62 ms |
+| Latence p95 à 50 req/s | 111 ms | 93 ms |
+| Build à froid médian sur Cloud | 27 s | 181 s |
 
-Source : [Laravel, benchmark officiel du 1er décembre 2026](https://laravel.com/blog/laravel-rust-benchmark).
+Les débits correspondent aux meilleures fenêtres respectives de dix secondes sans échec HTTP, et non à une capacité soutenue garantie. À 50 req/s, la latence médiane ne baisse que de 16 ms, alors que la consommation CPU mesurée diminue fortement.
 
-Évidemment, ces chiffres donnent envie.
+L'avantage pourrait donc être économique avant d'être perceptible par l'utilisateur.
 
-Mais avant de réécrire toutes mes applications, j'aimerais rappeler une petite chose.
+Le [protocole public](https://github.com/laravel/laravel-framework-benchmarking-2026) révèle aussi une différence : quatre workers Octane côté PHP, contre un pool autorisant vingt connexions MySQL côté Rust. Ces paramètres ne représentent pas la même chose, mais ils influencent la concurrence.
 
-Si votre application reçoit douze visiteurs par jour, supporter mille sept cents requêtes par seconde n'est probablement pas votre problème le plus urgent. 😅
+Ce sont deux stacks complètes que l'on compare, pas deux langages isolés.
 
-Et si votre page met cinq secondes à charger parce que vous exécutez des centaines de requêtes SQL inutiles, Rust ne viendra pas nécessairement vous sauver.
+Pour dimensionner une application, je préférerais comparer le débit soutenable à un même objectif de latence p99, avec un taux d'erreur maximal défini, en comptabilisant aussi les requêtes que le générateur n'a pas pu lancer.
 
-Il existe des applications lentes écrites dans des langages rapides.
+Et puis, si votre SaaS reçoit douze visiteurs par jour, absorber mille sept cents requêtes par seconde n'est probablement pas votre problème le plus urgent. 😅
 
-Tout comme il existe des applications parfaitement rapides écrites en PHP.
+## Le compilateur comme garde-fou
 
-Les performances sont importantes. Mais encore faut-il savoir quel problème on cherche à résoudre.
+PHP moderne dispose déjà de types déclarés, d'enums, de propriétés readonly et d'analyseurs comme PHPStan ou Psalm.
 
-## Le langage n'était peut-être pas le sujet
+Rust pousse les garanties statiques plus loin. L'ownership, le borrowing et les lifetimes encadrent l'utilisation de la mémoire dans le code sûr. Les types Option et Result rendent explicites l'absence de valeur et les erreurs possibles.
 
-Pendant longtemps, j'ai considéré Laravel et PHP comme un couple presque indissociable.
+Laravel Rust étend cette rigueur à ses abstractions : modèles typés, expressions de requêtes vérifiées à la compilation, structures de validation et déclaration explicite des conditions d'autorisation.
 
-Pourtant, si je devais expliquer pourquoi j'utilise Laravel, je parlerais probablement davantage du framework que du langage.
+Cela permet notamment de détecter certaines erreurs avant le déploiement. Les relations doivent être chargées explicitement, ce qui aide à prévenir les N+1 accidentels, sans les rendre impossibles.
 
-Ce qui me plaît, c'est sa philosophie.
+Mais une politique d'autorisation peut être parfaitement typée et parfaitement incorrecte.
 
-Cette volonté de rendre accessibles des choses qui pourraient être inutilement compliquées.
+Le compilateur connaît les règles du langage. Il ne connaît pas celles du métier.
 
-Rust possède d'autres qualités. Son système de types, ses garanties de sécurité mémoire, sa compilation native et sa gestion de la concurrence en font un langage particulièrement intéressant.
+## Au-delà des requêtes HTTP
 
-Mais ce n'est pas exactement le genre de langage que l'on apprend un dimanche après-midi avant de livrer une application le lundi matin.
+Les workflows durables et l'observabilité intégrée m'intéressent presque autant que les benchmarks.
 
-Enfin, pas moi.
+Prenons une commande fictive : elle attend une confirmation de paiement, puis déclenche une notification. Un workflow persistant peut enregistrer sa progression, attendre un événement et reprendre après un redémarrage.
 
-L'idée de retrouver les conventions de Laravel dans cet environnement me paraît donc intéressante.
+Cela ne garantit pas pour autant qu'un effet externe ne sera exécuté qu'une fois. Il faut prévoir des clés d'idempotence, des contraintes d'unicité, des reprises et des transitions d'état cohérentes.
 
-On change de langage, mais on conserve une partie de ses repères.
+L'intégration d'OpenTelemetry permet, quant à elle, de suivre les opérations à travers les différentes couches d'un système. C'est utile pour distinguer une attente de connexion, une requête lente ou un appel externe.
 
-Un peu comme déménager dans une nouvelle ville et découvrir qu'on y parle une langue différente, mais que les rues portent des noms familiers.
+Et lorsqu'on augmente la concurrence, il faut aussi limiter le nombre d'opérations simultanées, définir des délais d'attente et gérer la contre-pression.
 
-## Le développeur qui écrit moins
+La rapidité ne dispense pas de concevoir le comportement du système lorsqu'il est saturé.
 
-Il y a un passage dans la [présentation de Taylor Otwell](https://laravel.com/blog/introducing-laravel-for-rust) qui m'intéresse davantage que les chiffres de performance.
+## L'IA change l'équation
 
-Celui où il parle d'intelligence artificielle.
+Taylor Otwell a présenté Laravel Rust comme un framework pensé pour le développement assisté par IA.
 
-Pendant des années, nous avons notamment choisi nos langages de programmation en fonction de leur facilité d'utilisation.
+Si les agents réduisent une partie du coût d'écriture du code, les garanties du compilateur deviennent un argument supplémentaire dans le choix d'un langage.
 
-Combien de temps faut-il pour apprendre ?
+Un agent peut utiliser ses diagnostics pour corriger des incohérences de types ou de durée de vie. Mais il peut aussi produire un logiciel qui compile, passe ses tests et ne répond absolument pas au besoin du client.
 
-Combien de lignes faut-il écrire ?
+L'IA rend peut-être certains langages plus accessibles.
 
-Combien de temps faut-il pour construire une fonctionnalité ?
+Elle ne rend pas l'ingénierie logicielle facultative.
 
-Mais ces questions commencent à évoluer.
+## Réécrire mes applications ?
 
-Aujourd'hui, je peux demander à un agent IA de générer une fonctionnalité, d'écrire des tests, d'analyser une erreur ou de proposer une architecture.
+Non. Pas sans avoir identifié un problème que cette migration résoudrait.
 
-Une partie de la difficulté d'écriture du code peut être absorbée par la machine.
+Entre médias numériques, e-commerce, logiciels de gestion commerciale, solutions immobilières, gestion de flotte, sites institutionnels et futurs projets clients, les besoins ne sont pas uniformes.
 
-Alors pourquoi ne pas privilégier davantage les garanties offertes par le langage lui-même ?
+| Type de projet | Piste d'expérimentation |
+|---|---|
+| Média numérique | Collecte concurrente de sources publiques |
+| E-commerce | Traitements asynchrones et gestion de charge |
+| Logiciels de gestion | Calculs, agrégations et traitements par lots |
+| Immobilier | Recherche et traitement documentaire |
+| Gestion de flotte | Traitement de flux d'événements |
+| Sites institutionnels | Génération et optimisation de contenus |
+| Nouveaux projets clients | API à forte concurrence ou faible latence |
 
-Pourquoi ne pas choisir un environnement dans lequel le compilateur détecte certaines erreurs avant qu'elles n'atteignent la production ?
+Ce sont des hypothèses techniques générales, pas des descriptions d'architectures existantes.
 
-La question mérite d'être posée.
+Un site institutionnel largement mis en cache et un service de télémétrie ne se dimensionnent pas de la même manière. Une boutique doit surtout préserver la cohérence des stocks et des transactions. Un SaaS multi-tenant doit garantir l'isolation des données.
 
-Cela ne rend pas l'intelligence artificielle infaillible. Un code qui compile peut parfaitement résoudre le mauvais problème.
+Aucun de ces problèmes ne disparaît en changeant de langage.
 
-Mais je trouve intéressant que l'intelligence artificielle commence à influencer non seulement notre manière de programmer, mais également les langages dans lesquels nous programmons.
+Une approche hybride pourrait être pertinente : conserver le cœur métier en Laravel PHP et isoler un traitement intensif en Rust, si les mesures le justifient.
 
-Je ne suis pas certain que nous mesurions encore toutes les conséquences de ce changement.
+Il faudrait néanmoins tenir compte de la latence réseau, des contrats d'API, de la sérialisation, des pannes partielles et de l'exploitation de deux environnements.
 
-## Mes applications ne sont pas au courant
+Créer cinq microservices pour résoudre un problème qu'un bon index SQL aurait suffi à régler serait une manière particulièrement sophistiquée de perdre son temps.
 
-Quelque part, sur mes serveurs, plusieurs applications Laravel continuent de tourner.
+## Le prix du choix
 
-Des logiciels métiers.
+Composer, Eloquent, Livewire et Filament offrent un écosystème mature. Migrer vers Laravel Rust implique de réévaluer les dépendances, les compétences, les tests et les procédures de déploiement.
 
-Des sites internet.
+Au Sénégal, où les budgets des PME peuvent être contraints, la facilité d'hébergement de PHP compte également.
 
-Des plateformes sur lesquelles j'ai passé des soirées entières.
+Je veux donc comparer le coût total : infrastructure, développement, formation et maintenance. Sur des jeux de données synthétiques, je mesurerais la latence p95 et p99, le débit soutenu, la mémoire, les erreurs et le coût par million de requêtes. Puis je testerais les pannes et la reprise.
 
-Elles n'ont probablement pas lu le communiqué de Taylor Otwell.
+Le meilleur framework n'est pas seulement celui qui répond le plus vite quand tout fonctionne.
 
-Et elles ne vont pas subitement cesser de fonctionner parce qu'un nouveau framework vient de sortir.
+C'est aussi celui qui nous permet de garder le contrôle quand plus rien ne se passe comme prévu.
 
-Laravel PHP continue d'ailleurs d'être développé. Il ne s'agit pas d'une migration obligatoire vers Rust, mais de la naissance d'un second framework.
+## Et maintenant ?
 
-C'est une distinction importante.
-
-Dans notre métier, nous avons parfois une drôle de relation avec la nouveauté.
-
-Un nouvel outil apparaît et nous commençons presque immédiatement à chercher comment l'utiliser.
-
-Parfois avant même de chercher à comprendre si nous en avons besoin.
-
-Je connais assez bien cette maladie.
-
-Il suffit de regarder le nombre de dépôts GitHub que j'ai créés pour expérimenter des technologies que je n'ai finalement jamais utilisées en production.
-
-## Et chez nous ?
-
-Au Sénégal, la question du choix technologique prend parfois une dimension différente.
-
-Lorsqu'on développe une application pour une petite entreprise, on ne dispose pas toujours d'un budget d'infrastructure particulièrement généreux.
-
-PHP possède un avantage difficile à ignorer : on peut l'héberger assez facilement, à des coûts relativement accessibles.
-
-Et surtout, on trouve des développeurs qui savent le maintenir.
-
-Mais si Rust permet de servir davantage de clients avec moins de ressources, cela pourrait aussi représenter une opportunité économique intéressante.
-
-À condition de ne pas économiser dix mille francs sur un serveur pour en dépenser cent mille de plus en développement.
-
-Le coût d'une technologie ne se résume pas à sa consommation de mémoire.
-
-Il faut aussi compter le temps d'apprentissage, l'hébergement, la maintenance, les compétences disponibles et la maturité de son écosystème.
-
-C'est moins spectaculaire qu'un graphique de performances.
-
-Mais lorsqu'il faut payer les factures, ces détails deviennent assez importants.
-
-## Dois-je apprendre Rust ?
-
-Probablement.
+Laravel Rust est encore en bêta. Je vais probablement apprendre Rust et expérimenter avant d'envisager une adoption en production.
 
 Pas parce que PHP serait condamné.
 
-Pas parce que Taylor Otwell aurait changé de langage.
+Mais parce qu'un développeur doit savoir choisir ses outils, pas seulement défendre ceux qu'il connaît.
 
-Et certainement pas parce qu'un benchmark m'aurait soudainement donné envie de réécrire KUMBA.
+Quant au tombeau que j'ai préparé pour illustrer cet article...
 
-Mais parce que j'aime comprendre comment les choses fonctionnent.
+Je crois que je vais encore devoir récupérer ma fleur.
 
-Rust me donnera peut-être une autre manière de penser la mémoire, les erreurs, la concurrence et la conception de mes applications.
-
-Même si je continue à écrire du PHP pendant les dix prochaines années, cet apprentissage ne sera probablement pas perdu.
-
-Je commencerai peut-être par une petite API.
-
-Ou un outil en ligne de commande.
-
-Quelque chose que je pourrai casser sans recevoir un appel d'un client le lendemain matin.
-
-Laravel Rust est encore en bêta. Nous avons le temps d'observer, d'expérimenter et de nous tromper un peu.
-
-## Développeur, tout simplement
-
-Je me suis longtemps présenté comme développeur PHP.
-
-Puis développeur JavaScript.
-
-Puis développeur full stack.
-
-À chaque nouvelle technologie maîtrisée, la présentation devenait un peu plus longue.
-
-Mais je commence à trouver étrange cette habitude de nous définir par les outils que nous utilisons.
-
-Un menuisier ne change pas de métier lorsqu'il change de scie.
-
-Pourquoi faudrait-il que je change d'identité parce que je change de langage de programmation ?
-
-PHP m'a permis de construire beaucoup de choses.
-
-Rust m'en permettra peut-être d'autres.
-
-Et dans quelques années, je découvrirai probablement un autre langage dont je ne soupçonne même pas encore l'existence.
-
-Ce n'est pas particulièrement inquiétant.
-
-C'est aussi pour cette raison que j'aime ce métier.
-
-Quant à PHP, je lui souhaite une excellente continuation.
-
-Nous nous retrouverons probablement demain matin, lorsque je devrai corriger un bug sur l'une de mes applications.
-
-**Pour un langage mort, je trouve qu'il me donne encore beaucoup de travail.**
+**J'ai un déploiement Laravel à faire demain.**
 
 ---
 
-### Quelques liens pour les curieux
+### Sources et documentation
 
-- [L'annonce officielle de Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust)
-- [Les benchmarks Laravel PHP et Rust](https://laravel.com/blog/laravel-rust-benchmark)
-- [Apprendre Rust](https://www.rust-lang.org/learn)
+- [Présentation officielle de Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust)
+- [Lettre à la communauté Laravel](https://laravel.com/blog/a-letter-to-the-laravel-community)
+- [Benchmark officiel](https://laravel.com/blog/laravel-rust-benchmark)
+- [Protocole et code source du benchmark](https://github.com/laravel/laravel-framework-benchmarking-2026)
+- [Laravel Octane](https://laravel.com/docs/13.x/octane)
+- [Tokio](https://tokio.rs/)
+- [Le livre Rust](https://doc.rust-lang.org/book/)
