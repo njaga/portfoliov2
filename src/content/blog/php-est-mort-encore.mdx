@@ -1,0 +1,249 @@
+---
+title: "PHP is dead. Again."
+subtitle: "Laravel discovers Rust. And I'm wondering whether I'm still a PHP developer."
+seoTitle: "Laravel Rust: is PHP really under threat?"
+description: "Laravel Rust has arrived. A Laravel developer in Senegal reflects on performance, AI and the future of PHP."
+shareTitle: "PHP is dead. Again."
+shareDescription: "For a dead language, it still gives me quite a lot of work."
+category: Development
+illustration: "/blog/php-est-mort-encore.jpg"
+createdAt: 2026-12-02
+updatedAt: 2026-12-02
+---
+
+Apparently, PHP is dead.
+
+Again.
+
+At this point, I'm starting to wonder how many lives this language has.
+
+The funny thing is that while people announce its demise, my applications keep running, my clients keep calling, and my servers keep receiving requests.
+
+But this time, the news comes from a rather particular place.
+
+Laravel.
+
+On December 1, 2026, its creator, Taylor Otwell, announced the first beta of Laravel Rust.
+
+And when you've spent several years building applications with Laravel and PHP, you can't exactly pretend you didn't see the news.
+
+## It was bound to happen
+
+I like Laravel.
+
+Not particularly because it's written in PHP.
+
+I like the way it organises things. Its documentation. Its ecosystem. That feeling of being able to go from an idea to a working application without having to make fifty technical decisions before writing the first line of code.
+
+Authentication? We know how.
+
+Migrations? Those too.
+
+Queues, notifications, scheduled tasks, APIs?
+
+We know our way around.
+
+After a few years, you barely think about some of these mechanisms anymore. You focus on what you want to build.
+
+And now that familiar house has decided to build a second house.
+
+In Rust.
+
+## Eighteen times
+
+That's the number that catches your attention.
+
+In its own benchmarks, the Laravel team measured 1,774 successful requests per second for Laravel Rust, compared with 97 for Laravel PHP, in their respective best ten-second windows with no HTTP failures.
+
+On the same hosting platform, using a simple application with two read-only endpoints.
+
+| Metric | Laravel PHP | Laravel Rust |
+|---|---:|---:|
+| Best measured throughput without HTTP failures | 97 req/s | 1,774 req/s |
+| CPU at 50 requests/s | 52.4% | 4.2% |
+| Memory at 50 requests/s | 134 MB | 16 MB |
+| Median latency at 50 requests/s | 78 ms | 62 ms |
+
+Source: [Laravel's official benchmark, December 1, 2026](https://laravel.com/blog/laravel-rust-benchmark).
+
+Of course, those numbers are tempting.
+
+But before rewriting all my applications, I'd like to point out one small thing.
+
+If your application gets twelve visitors a day, handling seventeen hundred requests per second probably isn't your most urgent problem. 😅
+
+And if your page takes five seconds to load because you're running hundreds of unnecessary SQL queries, Rust won't necessarily save you.
+
+There are slow applications written in fast languages.
+
+Just as there are perfectly fast applications written in PHP.
+
+Performance matters. But first, you need to know which problem you're trying to solve.
+
+## Maybe the language wasn't the point
+
+For a long time, I thought of Laravel and PHP as an almost inseparable couple.
+
+Yet if I had to explain why I use Laravel, I'd probably talk more about the framework than the language.
+
+What I like is its philosophy.
+
+That desire to make things accessible when they could otherwise be unnecessarily complicated.
+
+Rust has different strengths. Its type system, memory safety guarantees, native compilation and approach to concurrency make it a particularly interesting language.
+
+But it's not exactly the sort of language you learn on a Sunday afternoon before delivering an application on Monday morning.
+
+Not for me, anyway.
+
+So the idea of finding Laravel's conventions in this environment appeals to me.
+
+You change languages, but keep some familiar landmarks.
+
+A little like moving to a new city where people speak a different language, only to discover that the streets have familiar names.
+
+## The developer who writes less
+
+There's a passage in [Taylor Otwell's introduction](https://laravel.com/blog/introducing-laravel-for-rust) that interests me more than the performance figures.
+
+The part about artificial intelligence.
+
+For years, ease of use was one of the reasons we chose particular programming languages.
+
+How long does it take to learn?
+
+How many lines do we need to write?
+
+How long does it take to build a feature?
+
+But those questions are starting to change.
+
+Today, I can ask an AI agent to generate a feature, write tests, analyse an error or suggest an architecture.
+
+Some of the difficulty of writing code can be absorbed by the machine.
+
+So why not place more emphasis on the guarantees offered by the language itself?
+
+Why not choose an environment where the compiler catches certain errors before they reach production?
+
+It's a question worth asking.
+
+That doesn't make artificial intelligence infallible. Code that compiles can still solve entirely the wrong problem.
+
+But I find it interesting that AI is beginning to influence not just how we program, but the languages we program in.
+
+I'm not sure we've grasped all the implications of that change yet.
+
+## My applications haven't heard the news
+
+Somewhere on my servers, several Laravel applications are still running.
+
+Business software.
+
+Websites.
+
+Platforms I've spent entire evenings working on.
+
+They probably haven't read Taylor Otwell's announcement.
+
+And they won't suddenly stop working because a new framework has been released.
+
+Laravel PHP is still being developed. This isn't a mandatory migration to Rust. It's the birth of a second framework.
+
+That's an important distinction.
+
+In our profession, we sometimes have a peculiar relationship with novelty.
+
+A new tool appears, and almost immediately we start looking for ways to use it.
+
+Sometimes before we've even worked out whether we need it.
+
+I know this condition quite well.
+
+Just look at the number of GitHub repositories I've created to experiment with technologies I never ended up using in production.
+
+## What about here?
+
+In Senegal, the choice of technology sometimes takes on a different dimension.
+
+When you're building an application for a small business, you don't always have a particularly generous infrastructure budget.
+
+PHP has an advantage that's hard to ignore: it's fairly easy to host at a relatively affordable price.
+
+And above all, there are developers who know how to maintain it.
+
+But if Rust can serve more customers with fewer resources, that could also represent an interesting economic opportunity.
+
+As long as we don't save ten thousand CFA francs on a server only to spend an extra hundred thousand on development.
+
+The cost of a technology isn't just its memory consumption.
+
+You also have to account for learning time, hosting, maintenance, available skills and the maturity of its ecosystem.
+
+That's less spectacular than a performance chart.
+
+But when the bills need paying, those details become quite important.
+
+## Should I learn Rust?
+
+Probably.
+
+Not because PHP is doomed.
+
+Not because Taylor Otwell has changed languages.
+
+And certainly not because a benchmark has suddenly made me want to rewrite KUMBA.
+
+But because I like understanding how things work.
+
+Rust might give me a different way of thinking about memory, errors, concurrency and how I design my applications.
+
+Even if I keep writing PHP for the next ten years, that knowledge probably won't go to waste.
+
+Perhaps I'll start with a small API.
+
+Or a command-line tool.
+
+Something I can break without getting a call from a client the following morning.
+
+Laravel Rust is still in beta. We have time to watch, experiment and get a few things wrong.
+
+## Just a developer
+
+For a long time, I introduced myself as a PHP developer.
+
+Then a JavaScript developer.
+
+Then a full-stack developer.
+
+With every new technology I learned, the introduction got a little longer.
+
+But I'm beginning to find it strange that we define ourselves by the tools we use.
+
+A carpenter doesn't change professions when he changes his saw.
+
+Why should I change my identity because I change programming languages?
+
+PHP has allowed me to build a lot of things.
+
+Rust might allow me to build others.
+
+And in a few years, I'll probably discover another language I don't even know exists yet.
+
+That's not particularly worrying.
+
+It's part of why I enjoy this profession.
+
+As for PHP, I wish it all the best.
+
+We'll probably meet again tomorrow morning, when I have to fix a bug in one of my applications.
+
+**For a dead language, it still gives me quite a lot of work.**
+
+---
+
+### A few links for the curious
+
+- [The official Laravel Rust announcement](https://laravel.com/blog/introducing-laravel-for-rust)
+- [Laravel PHP and Rust benchmarks](https://laravel.com/blog/laravel-rust-benchmark)
+- [Learn Rust](https://www.rust-lang.org/learn)
