@@ -1,14 +1,14 @@
 ---
 title: "PHP est mort. Encore."
-subtitle: "Derrière l’arrivée de Laravel Rust, quelque chose de plus intéressant qu’une guerre de langages."
-seoTitle: "Laravel Rust : PHP est-il vraiment menacé ?"
-description: "Laravel Rust est arrivé. Entre performances, intelligence artificielle et avenir de PHP, le regard d'un développeur Laravel au Sénégal."
+subtitle: "Rust hier, Go aujourd’hui. Laravel n’est plus seulement une histoire de PHP."
+seoTitle: "Laravel Rust et Laravel Go : quel avenir pour PHP ?"
+description: "Laravel Rust et Go sont en bêta. Analyse des architectures, des benchmarks, de la concurrence et des choix techniques pour les développeurs PHP."
 shareTitle: "PHP est mort. Encore."
 shareDescription: "Pour un langage mort, je trouve qu'il me donne encore beaucoup de travail."
 category: Development
 illustration: "/blog/php-est-mort-encore-tombeau.jpg"
 createdAt: 2026-12-02
-updatedAt: 2026-12-02
+updatedAt: 2026-12-03
 ---
 
 Il paraît que PHP est mort.
@@ -19,11 +19,15 @@ Mais cette fois, c'est Taylor Otwell lui-même qui vient perturber la tranquilli
 
 Le 1er décembre 2026, le créateur de Laravel a annoncé la première bêta de Laravel Rust, un framework full-stack fondé sur Axum et Tokio.
 
-J'ai surtout voulu comprendre ce qui se cachait derrière ce chiffre : 18 fois plus de débit.
+Le lendemain, il annonçait [Laravel Go](https://laravel.com/blog/introducing-laravel-for-go), également en bêta.
+
+Deux nouveaux frameworks en deux jours. J'aurais peut-être dû attendre avant de rédiger l'épitaphe. 😅
+
+Le sujet n'est déjà plus de savoir si Rust remplacera PHP. Il est de comprendre pourquoi Laravel veut désormais exister indépendamment du langage.
 
 ## Sous le capot
 
-Laravel Rust n'est pas une réécriture de Laravel PHP. Les deux frameworks continueront à évoluer en parallèle.
+Laravel Rust et Laravel Go sont deux implémentations distinctes de la philosophie Laravel, pas des mises à jour qui convertissent une application PHP. Taylor Otwell a confirmé que Laravel PHP continuerait à recevoir des évolutions.
 
 Avec PHP-FPM, un worker traite une requête à la fois. OPcache évite de recompiler systématiquement les scripts, mais l'application est normalement réinitialisée entre les requêtes. Octane améliore déjà ce modèle en conservant le framework en mémoire.
 
@@ -33,7 +37,19 @@ Les opérations bloquantes, elles, doivent être isolées pour ne pas immobilise
 
 La compilation native et la réduction de certains coûts d'exécution comptent également. Le gain ne vient donc pas du seul remplacement de PHP par Rust.
 
-Et une base de données saturée reste une base de données saturée. Même lorsqu'on lui parle en Rust.
+Go propose un autre compromis. Laravel Go s'appuie sur `net/http`, la bibliothèque standard du langage. Les goroutines sont multiplexées par le runtime sur les threads du système ; lorsqu'une opération réseau attend, d'autres goroutines peuvent progresser. Le ramasse-miettes simplifie la gestion de la mémoire, avec un coût qui dépend notamment du volume d'allocations et du profil de charge.
+
+| Critère | Laravel PHP | Laravel Rust | Laravel Go |
+|---|---|---|---|
+| Exécution | Zend VM, OPcache | Binaire natif | Binaire natif |
+| Concurrence | Workers, Octane selon le runtime | Tâches async avec Tokio | Goroutines |
+| Mémoire | Comptage de références et GC cyclique | Ownership, sans GC traçant | Garbage collector |
+| Typage | Dynamique, annotations et analyse statique | Statique, borrow checker | Statique, interfaces et génériques |
+| Maturité du framework | Éprouvé | Bêta | Bêta |
+
+Rust impose davantage de contraintes à la compilation. Go privilégie une concurrence plus directe, mais il faut toujours gérer l'annulation via les contextes, les courses de données et les ressources partagées. Dans les deux cas, créer des tâches sans limite ne fait que déplacer le problème vers les pools de connexions ou la mémoire.
+
+Et une base de données saturée reste une base de données saturée, quelle que soit la langue dans laquelle on lui parle.
 
 ## Dix-huit fois. Vraiment ?
 
@@ -57,7 +73,9 @@ L'avantage pourrait donc être économique avant d'être perceptible par l'utili
 
 Le [protocole public](https://github.com/laravel/laravel-framework-benchmarking-2026) révèle aussi une différence : quatre workers Octane côté PHP, contre un pool autorisant vingt connexions MySQL côté Rust. Ces paramètres ne représentent pas la même chose, mais ils influencent la concurrence.
 
-Ce sont deux stacks complètes que l'on compare, pas deux langages isolés.
+Ce sont des stacks complètes que l'on compare, pas des langages isolés.
+
+Le test du 1er décembre inclut aussi Beego, un autre framework Go : 1 596 req/s dans sa meilleure fenêtre sans erreur HTTP. Mais il ne teste pas Laravel Go. Je n'ai pas trouvé de benchmark officiel comparable pour ce dernier au 3 décembre. Lui attribuer le score de Beego reviendrait à mesurer un logiciel avec les résultats d'un autre.
 
 Pour dimensionner une application, je préférerais comparer le débit soutenable à un même objectif de latence p99, avec un taux d'erreur maximal défini, en comptabilisant aussi les requêtes que le générateur n'a pas pu lancer.
 
@@ -72,6 +90,8 @@ Rust pousse les garanties statiques plus loin. L'ownership, le borrowing et les 
 Laravel Rust étend cette rigueur à ses abstractions : modèles typés, expressions de requêtes vérifiées à la compilation, structures de validation et déclaration explicite des conditions d'autorisation.
 
 Cela permet notamment de détecter certaines erreurs avant le déploiement. Les relations doivent être chargées explicitement, ce qui aide à prévenir les N+1 accidentels, sans les rendre impossibles.
+
+Go apporte également des garanties statiques, notamment sur les structures, interfaces et génériques. Il ne fournit cependant pas les mêmes vérifications de durée de vie et d'emprunt que Rust. Un pointeur nul ou une course de données reste possible ; le détecteur de races et les tests de concurrence gardent toute leur importance.
 
 Mais une politique d'autorisation peut être parfaitement typée et parfaitement incorrecte.
 
@@ -93,7 +113,9 @@ La rapidité ne dispense pas de concevoir le comportement du système lorsqu'il 
 
 ## L'IA change l'équation
 
-Taylor Otwell a présenté Laravel Rust comme un framework pensé pour le développement assisté par IA.
+Taylor Otwell présente Rust et Go comme des choix adaptés à une époque où les agents IA écrivent une part croissante du code. Les deux frameworks fournissent des conventions et des instructions destinées aux agents.
+
+J'y vois aussi une évolution stratégique : Laravel Cloud accueille désormais plusieurs écosystèmes, notamment Go, Rust, Rails, Django et Node.js. Laravel peut conserver la relation avec les développeurs même lorsque ceux-ci changent de stack. C'est mon interprétation de cette stratégie, pas une preuve que PHP serait en voie d'abandon.
 
 Si les agents réduisent une partie du coût d'écriture du code, les garanties du compilateur deviennent un argument supplémentaire dans le choix d'un langage.
 
@@ -125,7 +147,7 @@ Un site institutionnel largement mis en cache et un service de télémétrie ne 
 
 Aucun de ces problèmes ne disparaît en changeant de langage.
 
-Une approche hybride pourrait être pertinente : conserver le cœur métier en Laravel PHP et isoler un traitement intensif en Rust, si les mesures le justifient.
+Une approche hybride pourrait être pertinente : conserver le cœur métier en Laravel PHP et isoler un traitement intensif en Rust ou un service concurrent en Go, si les mesures le justifient. Pour un nouveau projet, Go pourrait constituer un compromis intéressant entre simplicité opérationnelle et concurrence, Rust lorsque le contrôle de la mémoire et la maîtrise des allocations sont déterminants. Ce sont des hypothèses à éprouver, pas des règles universelles.
 
 Il faudrait néanmoins tenir compte de la latence réseau, des contrats d'API, de la sérialisation, des pannes partielles et de l'exploitation de deux environnements.
 
@@ -133,7 +155,7 @@ Créer cinq microservices pour résoudre un problème qu'un bon index SQL aurait
 
 ## Le prix du choix
 
-Composer, Eloquent, Livewire et Filament offrent un écosystème mature. Migrer vers Laravel Rust implique de réévaluer les dépendances, les compétences, les tests et les procédures de déploiement.
+Composer, Eloquent, Livewire et Filament offrent un écosystème mature. Migrer vers Laravel Rust ou Laravel Go implique de réévaluer les dépendances, les compétences, les tests et les procédures de déploiement.
 
 Au Sénégal, où les budgets des PME peuvent être contraints, la facilité d'hébergement de PHP compte également.
 
@@ -145,7 +167,7 @@ C'est aussi celui qui nous permet de garder le contrôle quand plus rien ne se p
 
 ## Et maintenant ?
 
-Laravel Rust est encore en bêta. Je vais probablement apprendre Rust et expérimenter avant d'envisager une adoption en production.
+Laravel Rust et Laravel Go sont encore en bêta. Je compte les évaluer sur des données synthétiques, sans précipiter une migration. Pour apprendre, je commencerais par Go si l'objectif est de construire rapidement des services concurrents, et par Rust si l'objectif est d'approfondir les garanties mémoire et la conception de systèmes.
 
 Pas parce que PHP serait condamné.
 
@@ -162,6 +184,10 @@ Je crois que je vais encore devoir récupérer ma fleur.
 ### Sources et documentation
 
 - [Présentation officielle de Laravel Rust](https://laravel.com/blog/introducing-laravel-for-rust)
+- [Présentation officielle de Laravel Go](https://laravel.com/blog/introducing-laravel-for-go)
+- [Dépôt officiel Laravel Go](https://github.com/laravel/go)
+- [Évolution de Laravel Cloud](https://laravel.com/blog/laravel-rust-and-laravel-cloud-for-every-framework)
+- [Documentation Go](https://go.dev/doc/)
 - [Lettre à la communauté Laravel](https://laravel.com/blog/a-letter-to-the-laravel-community)
 - [Benchmark officiel](https://laravel.com/blog/laravel-rust-benchmark)
 - [Protocole et code source du benchmark](https://github.com/laravel/laravel-framework-benchmarking-2026)
