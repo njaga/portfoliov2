@@ -157,6 +157,16 @@ export default async function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'G-NN9X7YM348');
+            document.addEventListener('click', function (event) {
+              const link = event.target instanceof Element && event.target.closest('a[href]');
+              if (!link) return;
+              const href = link.getAttribute('href');
+              if (href.startsWith('tel:')) gtag('event', 'contact_phone_click');
+              if (href.startsWith('mailto:')) gtag('event', 'contact_email_click');
+              if (link.hostname === 'wa.me' || link.hostname === 'api.whatsapp.com') {
+                gtag('event', 'contact_whatsapp_click');
+              }
+            });
           `}
         </Script>
 
