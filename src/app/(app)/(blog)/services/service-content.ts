@@ -20,7 +20,7 @@ export const serviceContent = {
         projectLabel: "Voir le site de Paxton Sécurité",
       },
       {
-        title: "API Laravel et plateformes SaaS",
+        title: "API, intégrations et plateformes SaaS",
         description:
           "Je développe des API pour connecter un site, une application mobile ou un espace d’administration. Selon le projet, le périmètre couvre les permissions, les intégrations tierces, la documentation et les tests des parcours critiques.",
         projectHref: "/projects/mbt-services-super-app",
@@ -66,7 +66,7 @@ export const serviceContent = {
         projectLabel: "See the Paxton Sécurité website",
       },
       {
-        title: "Laravel APIs and SaaS platforms",
+        title: "APIs, Integrations and SaaS Platforms",
         description:
           "I build APIs for websites, mobile apps and administration tools. Depending on the project, the scope can include permissions, third-party integrations, documentation and tests for critical workflows.",
         projectHref: "/projects/mbt-services-super-app",

@@ -32,6 +32,7 @@ const platforms = new Set([
   "yoonu",
   "liggeey",
   "one-safe",
+  "ohkas-onesafe",
   "onesafe-ohkas",
   "sentol221",
   "senegal-commerce",

@@ -35,6 +35,9 @@ export default function Page() {
           >
             {fr ? "Voir les réalisations" : "View my work"}
           </Link>
+          <Link href="/secteurs" className="portfolio-button portfolio-button-secondary">
+            {fr ? "Voir les secteurs" : "Explore industries"}
+          </Link>
         </div>
       </header>
 
@@ -72,7 +75,13 @@ export default function Page() {
                     <ArrowRightIcon size={15} aria-hidden="true" />
                   </Link>
                 )}
-                <Link href={offer.projectHref} className="portfolio-text-link">
+                {offer.projectHref === "/projects/mbt-services-super-app" && (
+                <Link href="/services/api-integration" className="portfolio-text-link">
+                  {fr ? "Développement d’API et intégrations" : "API development and integrations"}
+                  <ArrowRightIcon size={15} aria-hidden="true" />
+                </Link>
+              )}
+              <Link href={offer.projectHref} className="portfolio-text-link">
                   {offer.projectLabel}
                   <ArrowUpRightIcon size={15} aria-hidden="true" />
                 </Link>

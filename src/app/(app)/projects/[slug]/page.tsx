@@ -21,6 +21,7 @@ import {
 } from "@/features/profile/components/panel";
 import { ProjectGallery } from "@/features/profile/components/project-gallery";
 import { PROJECTS, vigilusProjectIds } from "@/features/profile/data/projects";
+import { sectors } from "@/features/profile/data/sectors";
 import type { Project } from "@/features/profile/types/projects";
 import { useTranslation } from "@/hooks/use-translation";
 import { defaultLocale, getTranslations } from "@/lib/i18n";
@@ -81,6 +82,7 @@ export default function ProjectDetailPage({
   const nextTranslation =
     next && mounted ? getTranslatedProject(next.id, currentLocale) : null;
 
+  const projectSectors = sectors.filter(({ projects }) => projects.includes(slug));
   const previousTitle = previousTranslation?.title || previous?.title || "";
   const nextTitle = nextTranslation?.title || next?.title || "";
 
@@ -215,6 +217,23 @@ export default function ProjectDetailPage({
         </>
       )}
 
+      {projectSectors.length > 0 && (
+        <section className="portfolio-surface space-y-3">
+          <h2 className="font-heading text-lg font-semibold">
+            {currentLocale === "fr" ? "Secteurs liés à cette réalisation" : "Industries related to this project"}
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {projectSectors.map(({ id, ...sector }) => (
+              <li key={id}>
+                <Link href={`/secteurs/${id}`} className="portfolio-button portfolio-button-secondary">
+                  {sector[currentLocale].title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Navigation + CTA Panel */}
       <Panel>
         <PanelContent>
@@ -293,7 +312,9 @@ export default function ProjectDetailPage({
                 rel="noopener noreferrer"
                 className="portfolio-button group"
               >
-                {translations.common.viewOnline}
+                {project.link.includes("/realisations/")
+                  ? (currentLocale === "fr" ? "Voir la référence" : "View the case study")
+                  : translations.common.viewOnline}
                 <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             )}

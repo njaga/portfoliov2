@@ -34,7 +34,7 @@ export function Experiences() {
         defaultValue={defaultValue}
         asChild
       >
-        <div className="pr-2 pl-4">
+        <div className="px-3 sm:px-4">
           <CollapsibleList
             items={EXPERIENCES}
             max={2}

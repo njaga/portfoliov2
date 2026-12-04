@@ -11,9 +11,19 @@
       "Systèmes de gestion de contenu",
       "Solutions e-commerce"
     ],
-    "duration": "2-8 semaines",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
+  },
+  "api-integration": {
+    "title": "Développement d’API et intégrations",
+    "description": "Conception d’API REST et GraphQL à Dakar pour applications web, mobiles et logiciels métiers.",
+    "shortDescription": "API, webhooks et intégrations",
+    "features": [
+      "API REST et GraphQL",
+      "Authentification et gestion des accès",
+      "Webhooks et intégrations tierces",
+      "Documentation et tests des API"
+    ],
+    "whatsIncluded": "Ce qui est inclus"
   },
   "mobile-development": {
     "title": "Développement Mobile",
@@ -27,9 +37,7 @@
       "Fonctionnalité hors ligne",
       "Intégrations API"
     ],
-    "duration": "4-12 semaines",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
   },
   "ui-ux-design": {
     "title": "Design UI/UX",
@@ -43,9 +51,7 @@
       "Design d'identité de marque",
       "Création de systèmes de design"
     ],
-    "duration": "1-4 semaines",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
   },
   "digital-marketing": {
     "title": "SEO, GEO et growth marketing",
@@ -61,9 +67,7 @@
       "Gestion Google Ads",
       "Campagnes d’email marketing"
     ],
-    "duration": "En continu",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
   },
   "tech-consulting": {
     "title": "Conseil Technologique",
@@ -77,9 +81,7 @@
       "Formation & mentorat d'équipe",
       "Stratégie de transformation digitale"
     ],
-    "duration": "Flexible",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
   },
   "maintenance-support": {
     "title": "Maintenance & Support",
@@ -93,9 +95,7 @@
       "Sauvegarde & récupération",
       "Support technique 24/7"
     ],
-    "duration": "En continu",
-    "whatsIncluded": "Ce qui est inclus :",
-    "durationLabel": "Durée :"
+    "whatsIncluded": "Ce qui est inclus :"
   }
 }
 
