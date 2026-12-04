@@ -8,7 +8,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const t = getTranslations(locale);
 
-  return localizedMetadata(locale, "/contact", t.contact.title, t.contact.description);
+  const title =
+    locale === "fr"
+      ? "Contact et devis web à Dakar"
+      : "Contact and Web Project Quotes in Dakar";
+
+  return localizedMetadata(locale, "/contact", title, t.contact.description);
 }
 
 export default function ContactLayout({

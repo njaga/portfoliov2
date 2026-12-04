@@ -143,6 +143,11 @@ export function ContactForm() {
       }
 
 
+      const analytics = window as Window & {
+        gtag?: (command: "event", name: "generate_lead") => void;
+      };
+      if (result.leadSent === true) analytics.gtag?.("event", "generate_lead");
+
       setIsSubmitted(true);
       resetCaptcha();
       setFormData({

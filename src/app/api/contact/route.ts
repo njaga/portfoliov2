@@ -189,7 +189,7 @@ export async function POST(request: NextRequest) {
       console.warn("Contact confirmation email could not be delivered.");
     }
 
-    return NextResponse.json({ message: "Email sent successfully" });
+    return NextResponse.json({ message: "Email sent successfully", leadSent: true });
   } catch {
     console.error("Portfolio contact SMTP delivery failed.");
     return NextResponse.json({ error: "Unable to send message" }, { status: 502 });
