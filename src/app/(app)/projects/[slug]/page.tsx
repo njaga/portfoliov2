@@ -408,7 +408,7 @@ export default function ProjectDetailPage({
           </div>
 
           {/* CTA */}
-          <div className="flex justify-center border-t border-dashed border-edge pt-6">
+          <div className="flex flex-wrap justify-center gap-3 border-t border-dashed border-edge pt-6">
             <Link
               href={project.link}
               target="_blank"
@@ -417,6 +417,12 @@ export default function ProjectDetailPage({
             >
               {translations.common.viewOnline}
               <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center rounded-lg border border-edge px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+            >
+              {currentLocale === "fr" ? "Parlons d’un projet similaire" : "Discuss a similar project"}
             </Link>
           </div>
         </PanelContent>
