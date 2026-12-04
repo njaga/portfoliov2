@@ -110,25 +110,25 @@ export default async function Page() {
   const quoteHref = addLocaleToPath("/contact", locale);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8 px-4 py-8 [&_h2]:font-heading [&_h2]:text-xl [&_h2]:font-semibold [&_section]:space-y-3">
-      <header className="space-y-4">
+    <article className="space-y-5 pb-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_section]:space-y-3">
+      <header className="portfolio-page-heading">
         <Link
           href={addLocaleToPath("/services", locale)}
-          className="text-sm underline underline-offset-4"
+          className="portfolio-text-link"
         >
           {locale === "fr" ? "Tous les services" : "All services"}
         </Link>
-        <h1 className="font-heading text-3xl font-semibold">{content.title}</h1>
+        <h1>{content.title}</h1>
         <p>{content.intro}</p>
         <Link
           href={quoteHref}
-          className="inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+          className="portfolio-button mt-3"
         >
           {content.quote}
         </Link>
       </header>
 
-      <section>
+      <section className="portfolio-surface">
         <h2>{content.scope}</h2>
         <ul className="list-disc space-y-2 pl-5">
           {content.examples.map((item) => (
@@ -137,7 +137,7 @@ export default async function Page() {
         </ul>
       </section>
 
-      <section>
+      <section className="portfolio-surface">
         <h2>{content.caseTitle}</h2>
         <p>{content.caseIntro}</p>
         <ul className="list-disc space-y-2 pl-5">
@@ -147,13 +147,13 @@ export default async function Page() {
         </ul>
         <Link
           href={addLocaleToPath("/projects/jotali-app", locale)}
-          className="underline underline-offset-4"
+          className="portfolio-text-link"
         >
           {content.caseLink}
         </Link>
       </section>
 
-      <section>
+      <section className="portfolio-surface">
         <h2>{content.process}</h2>
         <ol className="list-decimal space-y-2 pl-5">
           {content.processSteps.map((item) => (
@@ -162,14 +162,14 @@ export default async function Page() {
         </ol>
       </section>
 
-      <section>
+      <section className="portfolio-surface">
         <h2>{content.other}</h2>
         <ul className="list-disc space-y-2 pl-5">
           {content.links.map(([href, label]) => (
             <li key={href}>
               <Link
                 href={addLocaleToPath(href, locale)}
-                className="underline underline-offset-4"
+                className="portfolio-text-link"
               >
                 {label}
               </Link>
@@ -178,12 +178,12 @@ export default async function Page() {
         </ul>
       </section>
 
-      <section>
+      <section className="portfolio-surface">
         <h2>{content.question}</h2>
         <p>{content.answer}</p>
         <Link
           href={quoteHref}
-          className="inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground"
+          className="portfolio-button mt-3"
         >
           {content.quote}
         </Link>

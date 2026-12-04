@@ -39,8 +39,8 @@ export function BlogPostContent({
     encodeURIComponent(articleUrl);
 
   return (
-    <article className="pb-12">
-      <header className="px-5 pb-8 pt-7 sm:px-10 sm:pt-10">
+    <article className="mx-auto max-w-5xl pb-12">
+      <header className="portfolio-page-heading mb-6">
         <p className="mb-4 text-xs font-semibold tracking-[0.15em] text-muted-foreground uppercase">
           {copy.categories[category]}
         </p>

@@ -1,82 +1,49 @@
-"use client";
-
+import { ArrowDownRightIcon, ArrowRightIcon, MapPinIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
-import { SimpleTooltip } from "@/components/ui/tooltip";
 import { USER } from "@/data/user";
-import { useTranslation } from "@/hooks/use-translation";
-import { defaultLocale, getTranslations } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
-import { FlipSentences } from "@/registry/flip-sentences";
+import { addLocaleToPath, type Locale } from "@/lib/i18n";
 
-import { VerifiedIcon } from "./verified-icon";
-
-export function ProfileHeader() {
-  const { t, mounted } = useTranslation();
-  const translations = mounted ? t : getTranslations(defaultLocale);
-
-  // Traduire la bio et les phrases flip
-  const bio = translations.profile.bio;
-  const flipSentences = translations.profile.flipSentences;
+export function ProfileHeader({ locale }: { locale: Locale }) {
+  const fr = locale === "fr";
 
   return (
-    <div className="screen-line-after flex border-x border-edge">
-      <div className="shrink-0 border-r border-edge">
-        <div className="mx-[2px] my-[3px]">
-          <Image
-            className="size-32 rounded-full object-cover ring-1 ring-border ring-offset-2 ring-offset-background select-none sm:size-40"
-            alt={`${USER.displayName}'s avatar`}
-            src={USER.avatar}
-            width={512}
-            height={512}
-            quality={100}
-            priority
-            unoptimized
-          />
-        </div>
-        {/* Flag of Viet Nam */}
-        {/* <svg
-            className="absolute top-0 -left-px h-8 sm:h-9"
-            viewBox="0 0 30 20"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="30" height="20" fill="#F00" />
-            <polygon
-              points="15,4 11.47,14.85 20.71,8.15 9.29,8.15 18.53,14.85"
-              fill="#FFEB00"
-            />
-          </svg> */}
-      </div>
-
-      <div className="flex grow flex-col">
-        <div
-          className={cn(
-            "flex grow items-end pb-1 pl-4",
-            "bg-size-[10px_10px] [--pattern-foreground:var(--color-edge)]/56 sm:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)]"
-          )}
-        >
-          <div className="line-clamp-1 font-mono text-xs text-zinc-300 select-none dark:text-zinc-800">
-            {"text-3xl "}
-            <span className="inline dark:hidden">text-zinc-950</span>
-            <span className="hidden dark:inline">text-zinc-50</span>
-            {" font-medium"}
-          </div>
-        </div>
-
-        <div className="border-t border-edge">
-          <h1 className="flex items-center pl-4 font-heading text-3xl font-semibold">
-            {USER.displayName}
-            &nbsp;
-            <SimpleTooltip content={translations.profile.verified}>
-              <VerifiedIcon className="size-[0.6em] text-info" />
-            </SimpleTooltip>
-          </h1>
-
-          <div className="h-12 border-t border-edge py-1 pl-4 sm:h-auto">
-            <FlipSentences sentences={[bio, ...flipSentences]} />
-          </div>
+    <section className="portfolio-hero">
+      <div className="portfolio-hero-copy">
+        <p className="portfolio-eyebrow">
+          <MapPinIcon size={15} aria-hidden="true" /> Dakar, {fr ? "Sénégal" : "Senegal"}
+        </p>
+        <h1>{USER.displayName}</h1>
+        <p className="portfolio-hero-role">
+          {fr ? "Développeur full stack & entrepreneur digital" : "Full-stack developer & digital entrepreneur"}
+        </p>
+        <p className="portfolio-hero-intro">
+          {fr
+            ? "Je conçois des logiciels métiers, des sites web et des produits SaaS. J’accompagne aussi leur visibilité avec le SEO, le GEO et les tests d’acquisition."
+            : "I build business software, websites and SaaS products. I help them reach their audiences through SEO, GEO and acquisition experiments."}
+        </p>
+        <div className="portfolio-actions">
+          <Link href={addLocaleToPath("/contact", locale)} className="portfolio-button">
+            {fr ? "Parlons de votre projet" : "Discuss your project"}
+            <ArrowRightIcon size={17} aria-hidden="true" />
+          </Link>
+          <Link href="#projects" className="portfolio-button portfolio-button-secondary">
+            {fr ? "Voir les réalisations" : "View selected work"}
+            <ArrowDownRightIcon size={17} aria-hidden="true" />
+          </Link>
         </div>
       </div>
-    </div>
+      <div className="portfolio-portrait">
+        <Image
+          src={USER.avatar}
+          alt={USER.displayName}
+          fill
+          sizes="(min-width: 1024px) 405px, (min-width: 768px) 34vw, 88vw"
+          priority
+          className="object-cover"
+        />
+      </div>
+    </section>
   );
 }

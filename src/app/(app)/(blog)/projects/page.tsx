@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftIcon, ArrowRightIcon, MailIcon } from "lucide-react";
+import { ArrowRightIcon, MailIcon } from "lucide-react";
 
 import Link from "@/components/localized-link";
 import { ProjectImage } from "@/components/ui/project-image";
@@ -53,39 +53,39 @@ export default function Page() {
       ? [
           {
             id: "platform",
-            title: "Niveau 3 · Plateformes & suites logicielles",
+            title: "Plateformes et suites logicielles",
             description:
-              "Produits SaaS, suites metier, plateformes transactionnelles et architectures multi-modules.",
+              "Produits SaaS, suites métiers, plateformes transactionnelles et architectures multi-modules.",
           },
           {
             id: "business",
-            title: "Niveau 2 · Applications metier",
+            title: "Applications métiers",
             description:
-              "Outils operationnels, back-offices et applications internes orientes process.",
+              "Outils opérationnels, back-offices et applications internes adaptés aux processus des équipes.",
           },
           {
             id: "presence",
-            title: "Niveau 1 · Sites, branding & utilitaires",
+            title: "Sites web, identité et outils",
             description:
-              "Sites vitrines, identites visuelles, portfolios et produits plus legers.",
+              "Sites vitrines, identités visuelles, portfolios et produits spécialisés.",
           },
         ]
       : [
           {
             id: "platform",
-            title: "Level 3 · Platforms & software suites",
+            title: "Platforms and software suites",
             description:
               "SaaS products, business suites, transactional platforms and multi-module systems.",
           },
           {
             id: "business",
-            title: "Level 2 · Business applications",
+            title: "Business applications",
             description:
               "Operational tools, back-office products and process-driven internal apps.",
           },
           {
             id: "presence",
-            title: "Level 1 · Sites, branding & utilities",
+            title: "Websites, branding and tools",
             description:
               "Marketing websites, visual identity work, portfolios and lighter digital products.",
           },
@@ -102,51 +102,27 @@ export default function Page() {
 
   return (
     <div className="min-h-svh [--color-project:#3B82F6] dark:[--color-project:#60A5FA]">
-      {/* Header */}
-      <div className="flex items-center justify-between p-2 pl-4">
-        <Link
-          href="/#projects"
-          className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeftIcon className="h-4 w-4" />
-          {translations.common.backToPortfolio}
-        </Link>
-
-        <Link
-          href="/contact"
-          className="flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          <MailIcon className="h-4 w-4" />
-          {translations.contact.workTogether}
-        </Link>
-      </div>
-
-      <div className="screen-line-after px-4">
-        <h1 className="font-heading text-3xl font-semibold">
-          {translations.projects.title}
-        </h1>
-      </div>
-
-      <div className="screen-line-after p-4">
-        <p className="font-mono text-sm text-muted-foreground">
-          {translations.projects.collection} {PROJECTS.length}{" "}
-          {translations.projects.projectsTotal}.{" "}
+      <header className="portfolio-page-heading">
+        <h1>{currentLocale === "fr" ? "Réalisations" : "Projects"}</h1>
+        <p>
           {currentLocale === "fr"
-            ? "Organisation par niveau de sophistication."
-            : "Organized by sophistication level."}
+            ? "Sites web, applications métiers et produits SaaS conçus pour mes clients ou développés avec Kamit."
+            : "Websites, business applications and SaaS products built for clients or developed with Kamit."}
         </p>
-      </div>
+        <div className="portfolio-actions">
+          {groupedProjects.map((group) => (
+            <a key={group.id} href={`#projects-${group.id}`} className="portfolio-button portfolio-button-secondary">
+              {group.title}
+            </a>
+          ))}
+        </div>
+      </header>
 
       {/* Projects Grid */}
-      <div className="relative pt-4">
-        <div className="absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
-          <div className="border-r border-edge"></div>
-          <div className="border-l border-edge"></div>
-        </div>
-
+      <div className="portfolio-section">
         <div className="space-y-8">
           {groupedProjects.map((group) => (
-            <section key={group.id} className="space-y-4">
+            <section key={group.id} id={`projects-${group.id}`} className="space-y-4 scroll-mt-24">
               <div className="px-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 className="font-heading text-2xl font-semibold">
@@ -161,7 +137,7 @@ export default function Page() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.projects.map((Project) => {
                   const projectTranslation = getTranslatedProject(
                     Project.id,
@@ -203,9 +179,9 @@ export default function Page() {
                     <Link
                       key={Project.id}
                       href={`/projects/${Project.id}`}
-                      className="group/project flex flex-col gap-2 p-2"
+                      className="portfolio-work group/project gap-2 p-2"
                     >
-                      <ProjectImage src={Project.logo} alt={projectTitle} />
+                      {Project.logo && <ProjectImage src={Project.logo} alt="" />}
 
                       <div className="flex flex-col gap-1 p-2">
                         <h3 className="flex items-center gap-2 font-heading text-lg leading-snug font-medium text-balance decoration-(--color-project) underline-offset-4 group-hover/project:underline">

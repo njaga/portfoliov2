@@ -103,7 +103,7 @@ export default async function BlogPage({
 
   return (
     <div>
-      <header className="px-5 pb-10 pt-12 sm:px-10 sm:pb-14 sm:pt-16">
+      <header className="portfolio-page-heading mb-7">
         <p className="mb-5 inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-muted-foreground uppercase">
           <MapPinIcon className="size-3.5" aria-hidden="true" />
           {copy.eyebrow}
@@ -120,7 +120,7 @@ export default async function BlogPage({
         <div className="mt-7 flex flex-wrap items-center gap-4 text-sm">
           <a
             href="#articles"
-            className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2.5 font-medium text-background transition-opacity hover:opacity-85"
+            className="portfolio-button"
           >
             {copy.latest}
             <ArrowUpRightIcon className="size-4" />
