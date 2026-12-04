@@ -35,22 +35,17 @@ export default function Page() {
   return (
     <div className="min-h-svh">
       {/* Header Section */}
-      <div className="screen-line-after px-4">
+      <header className="portfolio-page-heading">
         <h1 className="font-heading text-3xl font-semibold">
           {translations.contact.title}
         </h1>
-      </div>
-
-      <div className="screen-line-after p-4">
-        <p className="font-mono text-sm text-muted-foreground">
-          {translations.contact.description}
-        </p>
-      </div>
+        <p>{translations.contact.description}</p>
+      </header>
 
       <div className="relative">
         {/* Contact Information Cards */}
-        <div className="screen-line-after p-4">
-          <div className="mx-auto max-w-3xl">
+        <div className="portfolio-section">
+          <div className="mx-auto max-w-4xl">
             <h2 className="mb-4 font-heading text-lg font-medium">
               {translations.contact.getInTouch}
             </h2>

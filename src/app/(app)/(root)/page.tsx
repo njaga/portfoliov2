@@ -6,10 +6,9 @@ import { About } from "@/features/profile/components/about";
 import { Blog } from "@/features/profile/components/blog";
 import { Certifications } from "@/features/profile/components/certifications";
 import { Experiences } from "@/features/profile/components/experiences";
+import { FeaturedWork } from "@/features/profile/components/featured-work";
 import { Overview } from "@/features/profile/components/overview";
-import { ProfileCover } from "@/features/profile/components/profile-cover";
 import { ProfileHeader } from "@/features/profile/components/profile-header";
-import { Projects } from "@/features/profile/components/projects";
 import { Services } from "@/features/profile/components/services";
 import { SocialLinks } from "@/features/profile/components/social-links";
 import { TeckStack } from "@/features/profile/components/teck-stack";
@@ -29,10 +28,9 @@ export default async function Page() {
         }}
       />
 
-      <div className="mx-auto md:max-w-3xl">
-        <ProfileCover />
-        <ProfileHeader />
-        <Separator />
+      <div className="portfolio-shell">
+        <ProfileHeader locale={locale} />
+        <FeaturedWork locale={locale} />
 
         <Overview />
         <Separator />
@@ -47,9 +45,6 @@ export default async function Page() {
         <Separator />
 
         <Experiences />
-        <Separator />
-
-        <Projects />
         <Separator />
 
         <Services />

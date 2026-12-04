@@ -7,7 +7,7 @@ import {
   ExternalLinkIcon,
 } from "lucide-react";
 import Image from "next/image";
-import { notFound, useRouter } from "next/navigation";
+import { notFound } from "next/navigation";
 import React, { useState } from "react";
 
 import Link from "@/components/localized-link";
@@ -57,7 +57,6 @@ export default function ProjectDetailPage({
   readonly params: Promise<{ slug: string }>;
 }) {
   const { slug } = React.use(params);
-  const router = useRouter();
   const { t, locale, mounted } = useTranslation();
   const [zoomImg, setZoomImg] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -110,57 +109,21 @@ export default function ProjectDetailPage({
   };
 
   return (
-    <div className="mx-auto md:max-w-3xl">
-      {/* Back Button + Header Panel */}
-      <Panel>
-        <PanelHeader className="flex items-center justify-between py-3">
-          <button
-            onClick={() => router.back()}
-            className="group inline-flex items-center gap-2 rounded-lg border border-edge bg-background px-3 py-1.5 text-sm font-medium text-muted-foreground transition-all hover:border-foreground/20 hover:bg-muted/50 hover:text-foreground"
-          >
-            <ArrowLeftIcon className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
-            {translations.common.back}
-          </button>
-
-          {/* Project type badges */}
-          <div className="flex flex-wrap items-center gap-2">
-            {project.skills.includes("Company Project") && (
-              <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
-                {translations.common.companyProject}
-              </span>
-            )}
-            {project.skills.includes("Client Project") && (
-              <span className="inline-flex items-center rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800 dark:bg-green-900/30 dark:text-green-300">
-                {translations.common.clientProject}
-              </span>
-            )}
-            {project.status === "in-development" && (
-              <span className="inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
-                {translations.common.inDevelopment}
-              </span>
-            )}
-            {project.status === "standby" && (
-              <span className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-800 dark:bg-gray-700/50 dark:text-gray-300">
-                {translations.common.standby}
-              </span>
-            )}
-            {project.status === "coming-soon" && (
-              <span className="inline-flex items-center rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-800 dark:bg-purple-900/30 dark:text-purple-300">
-                {translations.common.comingSoon}
-              </span>
-            )}
-          </div>
-        </PanelHeader>
-
-        <PanelContent className="border-t border-edge">
-          <h1 className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
-            {projectTitle}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">{project.time}</p>
-        </PanelContent>
-      </Panel>
-
-      <Separator />
+    <div className="portfolio-shell space-y-4 pb-10">
+      <header className="portfolio-page-heading">
+        <Link href="/projects" className="portfolio-text-link">
+          <ArrowLeftIcon size={16} aria-hidden="true" />
+          {currentLocale === "fr" ? "Toutes les réalisations" : "All projects"}
+        </Link>
+        <h1>{projectTitle}</h1>
+        <p>{project.time}
+          {project.skills.includes("Client Project") && ` · ${translations.common.clientProject}`}
+          {project.skills.includes("Company Project") && ` · ${translations.common.companyProject}`}
+          {project.status === "in-development" && ` · ${translations.common.inDevelopment}`}
+          {project.status === "standby" && ` · ${translations.common.standby}`}
+          {project.status === "coming-soon" && ` · ${translations.common.comingSoon}`}
+        </p>
+      </header>
 
       {/* Description Panel */}
       {projectDescription && (
@@ -462,7 +425,7 @@ export default function ProjectDetailPage({
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:scale-105 hover:bg-primary/90 hover:shadow-lg focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:outline-none"
+              className="portfolio-button group"
             >
               {translations.common.viewOnline}
               <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -470,7 +433,7 @@ export default function ProjectDetailPage({
             )}
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-lg border border-edge px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"
+              className="portfolio-button portfolio-button-secondary"
             >
               {currentLocale === "fr" ? "Parlons d’un projet similaire" : "Discuss a similar project"}
             </Link>
