@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { SITE_INFO } from "@/config/site";
 import { PROJECTS } from "@/features/profile/data/projects";
-import { addLocaleToPath, defaultLocale, getLanguageAlternates, type Locale } from "@/lib/i18n";
+import { addLocaleToPath, getLanguageAlternates } from "@/lib/i18n";
+import { getRequestLocale } from "@/lib/server-locale";
 import { getTranslatedProject } from "@/lib/translations";
 
 export async function generateMetadata({
@@ -19,13 +19,11 @@ export async function generateMetadata({
     return notFound();
   }
 
-  // Récupérer la locale depuis les cookies
-  const cookieStore = await cookies();
-  const locale = (cookieStore.get("locale")?.value as Locale) || defaultLocale;
+  const locale = await getRequestLocale();
 
   const projectTranslation = getTranslatedProject(slug, locale);
   const title = projectTranslation?.title || project.title;
-  const description = projectTranslation?.description || project.description;
+  const description = (projectTranslation?.description || project.description)?.split("\n")[0];
 
   const ogImage = project.logo || SITE_INFO.ogImage;
 

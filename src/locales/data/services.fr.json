@@ -48,16 +48,18 @@
     "durationLabel": "Durée :"
   },
   "digital-marketing": {
-    "title": "Marketing Digital",
-    "description": "Stratégies de marketing digital complètes pour faire croître votre entreprise",
-    "shortDescription": "SEO & croissance digitale",
+    "title": "SEO, GEO et growth marketing",
+    "description": "Référencement naturel, visibilité dans les réponses IA et expérimentation pour convertir l’audience en demandes qualifiées.",
+    "shortDescription": "SEO, GEO et acquisition",
     "features": [
-      "Optimisation SEO",
+      "SEO technique et local : audit, indexation et maillage interne",
+      "Stratégie éditoriale et recherche de mots-clés",
+      "GEO : visibilité et suivi des citations dans les moteurs de réponse IA",
+      "Growth hacking : hypothèses d’acquisition et tests de conversion",
+      "Analyse des performances avec Search Console et GA4",
       "Stratégie de réseaux sociaux",
-      "Marketing de contenu",
       "Gestion Google Ads",
-      "Analyses & rapports",
-      "Campagnes d'email marketing"
+      "Campagnes d’email marketing"
     ],
     "duration": "En continu",
     "whatsIncluded": "Ce qui est inclus :",

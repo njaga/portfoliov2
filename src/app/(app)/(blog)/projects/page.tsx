@@ -30,6 +30,7 @@ const PLATFORM_PROJECT_IDS = new Set([
 const BUSINESS_APP_PROJECT_IDS = new Set([
   "mtech-erp",
   "jotali-app",
+  "cooperative-police-platform",
   "prosen-facturation",
   "kinsiba-app",
   "gainde",
