@@ -86,6 +86,10 @@ function getPageJsonLd(locale: Locale): WithContext<PageSchema> {
         "Next.js",
         "SaaS",
         "Digital transformation",
+        "Custom business software",
+        "Technical and local SEO",
+        "Generative engine optimization (GEO)",
+        "Growth marketing",
       ],
       worksFor: {
         "@type": "Organization",

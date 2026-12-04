@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     path: `/projects/${project.id}`,
   }));
 
-  const routes = ["", "/projects", "/services", "/blog", "/blog/archive", "/contact"].map(
+  const routes = ["", "/projects", "/services", "/services/logiciel-metier-sur-mesure-dakar", "/blog", "/blog/archive", "/contact"].map(
     (path) => ({ path: path || "/" })
   );
 

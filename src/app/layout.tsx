@@ -40,8 +40,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getRequestLocale();
   const description =
     locale === "fr"
-      ? "Ndiaga Ndiaye, développeur full stack à Dakar, Sénégal. Laravel, Next.js, applications métiers et SaaS. Fondateur de KAMIT et créateur de KUMBA."
-      : SITE_INFO.description;
+      ? "Ndiaga Ndiaye, développeur full stack à Dakar. Sites web, logiciels métiers, SEO et GEO. Créateur des sites Vigilus, de KUMBA et de la suite Kamit."
+      : "Ndiaga Ndiaye, full-stack developer in Dakar. Websites, business software, SEO and GEO. Builder of the Vigilus websites, KUMBA and the Kamit suite.";
 
   return {
     metadataBase: new URL(SITE_INFO.url),

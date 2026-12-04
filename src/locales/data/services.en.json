@@ -48,15 +48,17 @@
     "durationLabel": "Duration:"
   },
   "digital-marketing": {
-    "title": "Digital Marketing",
-    "description": "Comprehensive digital marketing strategies to grow your business",
-    "shortDescription": "SEO & digital growth",
+    "title": "SEO, GEO and growth marketing",
+    "description": "Organic search, visibility in AI answers and experiments that turn audiences into qualified enquiries.",
+    "shortDescription": "SEO, GEO and acquisition",
     "features": [
-      "SEO optimization",
+      "Technical and local SEO: audits, indexing and internal linking",
+      "Content strategy and keyword research",
+      "GEO: visibility and citation tracking in AI answer engines",
+      "Growth hacking: acquisition experiments and conversion tests",
+      "Performance measurement with Search Console and GA4",
       "Social media strategy",
-      "Content marketing",
       "Google Ads management",
-      "Analytics & reporting",
       "Email marketing campaigns"
     ],
     "duration": "Ongoing",

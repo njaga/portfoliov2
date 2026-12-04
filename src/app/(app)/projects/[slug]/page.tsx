@@ -19,7 +19,7 @@ import {
   PanelHeader,
   PanelTitle,
 } from "@/features/profile/components/panel";
-import { PROJECTS } from "@/features/profile/data/projects";
+import { PROJECTS, vigilusProjectIds } from "@/features/profile/data/projects";
 import type { Project } from "@/features/profile/types/projects";
 import { useTranslation } from "@/hooks/use-translation";
 import { defaultLocale, getTranslations } from "@/lib/i18n";
@@ -206,6 +206,39 @@ export default function ProjectDetailPage({
           </Panel>
           <Separator />
         </>
+      )}
+
+      {project.id === "vigilus-group-site" && (
+        <Panel>
+          <PanelHeader>
+            <PanelTitle>{currentLocale === "fr" ? "Sites Vigilus que j’ai réalisés" : "Vigilus websites I built"}</PanelTitle>
+          </PanelHeader>
+          <PanelContent className="space-y-3">
+            <ul className="space-y-2">
+              {PROJECTS.filter(({ id }) => vigilusProjectIds.includes(id)).map((site) => (
+                <li key={site.id} className="flex flex-wrap items-baseline gap-x-3">
+                  <a href={site.link} className="font-medium underline underline-offset-4">
+                    {new URL(site.link).hostname}
+                  </a>
+                  {site.id !== project.id && (
+                    <Link href={`/projects/${site.id}`} className="text-sm text-muted-foreground underline underline-offset-4">
+                      {site.title}
+                    </Link>
+                  )}
+                </li>
+              ))}
+              <li>
+                <a href="https://vigilusmobility.com" className="font-medium underline underline-offset-4">vigilusmobility.com</a>
+                <span className="ml-3 text-sm text-muted-foreground">{currentLocale === "fr" ? "Redirection vers le site Mobility" : "Redirects to the Mobility website"}</span>
+              </li>
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              {currentLocale === "fr"
+                ? "Autres projets web réalisés pour Vigilus : Monétique, Technologie, Incendie et University."
+                : "Other Vigilus web projects I built include Banking Technology, Technology, Fire Safety and University."}
+            </p>
+          </PanelContent>
+        </Panel>
       )}
 
       {/* Technologies Panel */}
@@ -407,8 +440,24 @@ export default function ProjectDetailPage({
             )}
           </div>
 
+          {project.id === "site-web-cooperative-police" && (
+            <Link href="/projects/cooperative-police-platform" className="mb-4 inline-block text-sm underline underline-offset-4">
+              {currentLocale === "fr" ? "Voir la plateforme de gestion COHAPOL" : "See the COHAPOL member management platform"}
+            </Link>
+          )}
+          {project.id === "cooperative-police-platform" && (
+            <Link href="/projects/site-web-cooperative-police" className="mb-4 inline-block text-sm underline underline-offset-4">
+              {currentLocale === "fr" ? "Voir le projet de site institutionnel COHAPOL" : "See the COHAPOL public website project"}
+            </Link>
+          )}
+          {project.id === "jotali-app" && (
+            <Link href="/services/logiciel-metier-sur-mesure-dakar" className="mb-4 inline-block text-sm underline underline-offset-4">
+              {currentLocale === "fr" ? "Développement de logiciels métiers sur mesure à Dakar" : "Custom business software development in Dakar"}
+            </Link>
+          )}
           {/* CTA */}
           <div className="flex flex-wrap justify-center gap-3 border-t border-dashed border-edge pt-6">
+            {project.link !== "#" && (
             <Link
               href={project.link}
               target="_blank"
@@ -418,6 +467,7 @@ export default function ProjectDetailPage({
               {translations.common.viewOnline}
               <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
+            )}
             <Link
               href="/contact"
               className="inline-flex items-center rounded-lg border border-edge px-6 py-3 text-sm font-semibold transition-colors hover:bg-muted"

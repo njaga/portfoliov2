@@ -148,8 +148,8 @@
     "description": "Open source currency converter project.\n- XOF currency conversion\n- Multiple currencies support\n- Real-time rates\n- Favorite conversions"
   },
   "jotali-app": {
-    "title": "JOTALI App",
-    "description": "Mobile application for managing Prosen security agents patrols.\n- Real-time tracking\n- Instant alerts\n- Detailed reports\n- Direct communication\n- QR Code scanning"
+    "title": "Jotali — security patrol and attendance app for Prosen",
+    "description": "I worked on Jotali at Prosen to help security officers record their checkpoint visits and supervisors track patrols.\n- QR code scans at checkpoints\n- Incident reports with photos\n- Active patrols, alerts and patrol history for supervisors\n- Mobile app built with React Native, Expo and TypeScript"
   },
   "teranga-deals": {
     "title": "Teranga Deals",
@@ -204,8 +204,8 @@
     "description": "Projet client réalisé par Kamit. Site web institutionnel international pour VIGILUS International LLC-FZ à Dubaï, accompagnant le positionnement global du Groupe et ses services de conseil."
   },
   "site-vigilus-cote-divoire": {
-    "title": "VIGILUS Côte d'Ivoire",
-    "description": "Projet client réalisé par Kamit. Plateforme digitale de VIGILUS Côte d'Ivoire à Abidjan, mettant en avant les solutions de sécurité électronique, monétique, informatique et gardiennage."
+    "title": "Vigilus Côte d’Ivoire — corporate website",
+    "description": "I built the Vigilus Côte d’Ivoire website in Abidjan to present electronic security, fire safety and banking technology services."
   },
   "site-web-mtech-plus": {
     "title": "MTech Plus - Site Web",
@@ -224,20 +224,20 @@
     "description": "Projet client réalisé par Kamit. Plateforme web d'acquisition et vitrine de VIGILUS Mobility à Dakar : location de véhicules de prestige, flotte d'entreprise et chauffeurs VIP."
   },
   "vigilus-group-site": {
-    "title": "VIGILUS Group - Corporate",
-    "description": "Projet client réalisé par Kamit. Refonte complète du portail corporate de VIGILUS Group, leader africain dans la sécurité privée, le Facility Management et l'ingénierie numérique."
+    "title": "Vigilus Group — websites for the Group and its subsidiaries",
+    "description": "As part of my work at Vigilus, I built and redesigned websites for the Group and its subsidiaries. My work covers web development, content architecture by service and market, and technical and local SEO. The corporate portal presents the Group’s locations, industries and services."
   },
   "cooperative-police-platform": {
-    "title": "Coopérative Police - Plateforme",
-    "description": "Projet client réalisé par Kamit. Plateforme applicative de gestion des membres, demandes de prêts, cotisations et services pour les adhérents de la Coopérative d'Habitat de la Police."
+    "title": "COHAPOL — member management platform",
+    "description": "I developed a business application for the Senegalese National Police housing cooperative to manage members, track contributions and process requests."
   },
   "securis-site": {
     "title": "Securis Services",
     "description": "Projet client réalisé par Kamit. Site vitrine moderne pour Securis Services, entreprise spécialisée dans le gardiennage, la surveillance et la sécurité privée d'entreprise à Dakar."
   },
   "site-web-cooperative-police": {
-    "title": "Coopérative Police - Site Web",
-    "description": "Projet client réalisé par Kamit. Site web institutionnel d'information et de communication pour les membres et partenaires de la Coopérative d'Habitat de la Police."
+    "title": "COHAPOL — National Police housing cooperative website",
+    "description": "I built cohapol.com, the public website of the Senegalese National Police housing cooperative. I also developed its member management platform, documented in a separate case study."
   },
   "site-vitrine-vigilus-properties": {
     "title": "VIGILUS Properties",
@@ -274,5 +274,13 @@
   "mtech-erp": {
     "title": "Mtech Plus - ERP",
     "description": "Logiciel de gestion interne développé sur mesure pour Mtech Plus. Solution ERP complète pour la gestion quotidienne de l'entreprise.\n\n**Modules**\n- Gestion des clients et prospects\n- Création et suivi des factures\n- Établissement des devis\n- Gestion des contrats\n- Suivi des projets et tâches\n- Tableau de bord avec KPIs\n- Rapports et exports"
+  },
+  "site-vitrine-vigilus-nettoyage": {
+    "title": "Vigilus Nettoyage",
+    "description": "I built the Vigilus Nettoyage website in Dakar. It presents office, post-construction and façade cleaning services and gives visitors a route to request a quote."
+  },
+  "site-vigilus-guinee": {
+    "title": "Vigilus Guinée",
+    "description": "I built the Vigilus Guinée website to present its security equipment offering in Conakry, including video surveillance and access control."
   }
 }

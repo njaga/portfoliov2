@@ -51,6 +51,9 @@ export default function Page() {
         <h2 id="service-offers" className="font-heading text-xl font-semibold">
           {content.offersHeading}
         </h2>
+        <Link href="/services/logiciel-metier-sur-mesure-dakar" className="inline-block text-sm font-semibold underline underline-offset-4">
+          {locale === "fr" ? "Développement de logiciels métiers sur mesure à Dakar" : "Custom business software development in Dakar"}
+        </Link>
         {content.offers.map((offer) => (
           <div key={offer.projectHref} className="space-y-2">
             <h3 className="font-heading text-lg font-semibold">{offer.title}</h3>
@@ -60,6 +63,22 @@ export default function Page() {
             </Link>
           </div>
         ))}
+      </section>
+
+      <section className="screen-line-after space-y-3 p-4" aria-labelledby="search-and-growth">
+        <h2 id="search-and-growth" className="font-heading text-xl font-semibold">
+          {locale === "fr" ? "SEO, GEO et growth hacking" : "SEO, GEO and growth hacking"}
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          {locale === "fr"
+            ? "J’accompagne les entreprises sur le SEO technique et local, la stratégie de contenu, la visibilité dans les moteurs de réponse IA (GEO) et les expérimentations d’acquisition. Je relie les impressions, les pages d’entrée et les événements de contact pour savoir où agir."
+            : "I help companies with technical and local SEO, content strategy, visibility in AI answer engines (GEO) and acquisition experiments. I connect impressions, landing pages and contact events to identify where to improve."}
+        </p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <li><Link href="/projects/vigilus-group-site" className="underline underline-offset-4">{locale === "fr" ? "Sites et référencement Vigilus" : "Vigilus websites and SEO"}</Link></li>
+          <li><Link href="/projects/kumba-media" className="underline underline-offset-4">KUMBA</Link></li>
+          <li><Link href="/projects/teranga-deals" className="underline underline-offset-4">Teranga Deals</Link></li>
+        </ul>
       </section>
 
       {/* Services Grid */}

@@ -393,7 +393,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cooperative-police-platform",
-    title: "Coopérative Police - Plateforme",
+    title: "COHAPOL — plateforme de gestion",
     time: "2025",
     link: "https://kamit.tech/realisations/cooperative-police-platform",
     skills: [
@@ -420,9 +420,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "site-web-cooperative-police",
-    title: "Coopérative Police - Site Web",
+    title: "COHAPOL — site institutionnel",
     time: "2025",
-    link: "https://kamit.tech/realisations/site-web-cooperative-de-la-police",
+    link: "https://cohapol.com/",
     skills: ["Client Project", "Laravel", "Vue.js", "Tailwind CSS"],
     status: "available",
     description:
@@ -432,7 +432,7 @@ export const PROJECTS: Project[] = [
     id: "site-vitrine-vigilus-properties",
     title: "VIGILUS Properties",
     time: "2026",
-    link: "https://vigilus-properties.com",
+    link: "https://vigilus-properties.sn",
     skills: ["Client Project", "Real Estate", "Laravel", "Tailwind CSS", "SEO"],
     status: "available",
     description:
@@ -458,11 +458,29 @@ export const PROJECTS: Project[] = [
     id: "site-vitrine-vigilus-securite",
     title: "VIGILUS Sécurité",
     time: "2026",
-    link: "https://vigilus-facilities.com/securite",
+    link: "https://vigilus-securite.com",
     skills: ["Client Project", "Security", "Laravel", "Vue.js", "Tailwind CSS"],
     status: "available",
     description:
       "Projet client réalisé par Kamit. Vitrine digitale de VIGILUS Sécurité au Sénégal, présentant les prestations de gardiennage, surveillance et sécurité événementielle.",
+  },
+  {
+    id: "site-vitrine-vigilus-nettoyage",
+    title: "Vigilus Nettoyage",
+    time: "2026",
+    link: "https://vigilus-nettoyage.com",
+    skills: ["Web Development", "SEO"],
+    status: "available",
+    description: "J’ai développé le site Vigilus Nettoyage à Dakar. Il présente les prestations de nettoyage de bureaux, de fin de chantier et de façades, avec un accès aux demandes de devis.",
+  },
+  {
+    id: "site-vigilus-guinee",
+    title: "Vigilus Guinée",
+    time: "2026",
+    link: "https://vigilus-guinee.com",
+    skills: ["Web Development", "SEO"],
+    status: "available",
+    description: "J’ai développé le site de Vigilus Guinée pour présenter son offre d’équipements de sécurité à Conakry, dont la vidéosurveillance et le contrôle d’accès.",
   },
   {
     id: "payor",
@@ -1024,4 +1042,18 @@ export const PROJECTS: Project[] = [
     description:
       "Convertisseur de devises spécialisé pour le Franc CFA (XOF). Application gratuite avec taux en temps réel.\n\n**Fonctionnalités**\n- Conversion XOF vers 150+ devises\n- Taux de change en temps réel\n- Historique des conversions\n- Devises favorites\n- Interface intuitive\n\nGratuit et open source.",
   },
+];
+
+
+export const vigilusProjectIds = [
+  "vigilus-group-site",
+  "site-vitrine-vigilus-facilities",
+  "site-vitrine-vigilus-securite",
+  "site-vitrine-vigilus-nettoyage",
+  "site-vitrine-vigilus-mobility",
+  "site-vitrine-vigilus-properties",
+  "site-vigilus-cote-divoire",
+  "site-vigilus-sierra-leone",
+  "site-vigilus-guinee",
+  "site-vigilus-dubai",
 ];
