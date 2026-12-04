@@ -14,14 +14,11 @@ import { ExperienceItem } from "./experience-item";
 export function Experiences() {
   const { t, mounted } = useTranslation();
   const translations = mounted ? t : getTranslations(defaultLocale);
-  const defaultValue = EXPERIENCES.flatMap((exp) =>
-    exp.positions.filter((pos) => pos.expanded).map((pos) => pos.id)
-  );
 
   return (
-    <Panel id="experience">
-      <PanelHeader>
-        <PanelTitle>
+    <Panel id="experience" className="min-w-0 rounded-xl border before:hidden after:hidden">
+      <PanelHeader className="border-b border-edge py-3 after:hidden">
+        <PanelTitle className="text-2xl sm:text-3xl">
           {translations.experience.title}
           <sup className="ml-1 font-mono text-sm text-muted-foreground select-none">
             ({EXPERIENCES.length})
@@ -31,10 +28,9 @@ export function Experiences() {
 
       <AccordionPrimitive.Root
         type="multiple"
-        defaultValue={defaultValue}
         asChild
       >
-        <div className="pr-2 pl-4">
+        <div className="px-3 sm:px-4">
           <CollapsibleList
             items={EXPERIENCES}
             max={2}

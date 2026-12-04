@@ -12,32 +12,32 @@
     "description": "Modular SaaS platform for business management in Senegal and West Africa.\n- KamitFleet: Fleet management and GPS tracking (web & mobile app)\n- KamitField: Field team management (web & mobile app)\n- KamitImmo: Real estate management\n- KamitSales: Sales management and CRM"
   },
   "kamit-fleet": {
-    "title": "KamitFleet",
-    "description": "Fleet management and GPS tracking SaaS platform for businesses in Senegal and West Africa.\n- Real-time vehicle tracking\n- Route optimization\n- Fuel consumption monitoring\n- Driver management\n- Maintenance scheduling\n- Detailed reports and analytics\n- Multi-company support"
+    "title": "Kamit Fleet — fleet tracking",
+    "description": "Kamit Fleet centralises GPS tracking and vehicle operations for transport and service businesses.\n\nManagers can review location and trip history, follow fuel information and plan vehicle maintenance. A mobile app provides fleet access on the move."
   },
   "kamit-fleet-mobile": {
-    "title": "KamitFleet Mobile",
+    "title": "Kamit Fleet Mobile",
     "description": "Native mobile application for real-time fleet tracking.\n- Real-time vehicle location\n- Push notifications for alerts\n- Offline mode with synchronization\n- Driver trip logs\n- Available on iOS and Android"
   },
   "kamit-field": {
-    "title": "KamitField",
-    "description": "Field team management SaaS platform for businesses with on-the-ground operations.\n- Task assignment and tracking\n- Agent geolocation\n- Attendance management\n- Performance monitoring\n- Route planning\n- Real-time communication"
+    "title": "Kamit Field",
+    "description": "Kamit Field is a web and mobile application for planning jobs and tracking field-team work.\n\n### From scheduling to reporting\n\nManagers schedule jobs and assign tasks. In the field, staff can record visits, document work and complete reports with photos or signatures.\n\n### Mobile use\n\nThe product covers GPS attendance and report consolidation for supervisors. The [Kamit Field mobile app](/projects/kamit-field-mobile) also provides an offline mode for jobs with limited connectivity."
   },
   "kamit-field-mobile": {
-    "title": "KamitField Mobile",
+    "title": "Kamit Field Mobile",
     "description": "Native mobile application for field teams.\n- Task management on the go\n- GPS check-in/check-out\n- Photo uploads for reports\n- Offline mode with synchronization\n- Push notifications for new assignments\n- Available on iOS and Android"
   },
   "kamit-immo": {
-    "title": "KamitImmo",
-    "description": "Real estate management SaaS platform for property owners and agencies.\n- Property portfolio management\n- Tenant management\n- Rent collection and tracking\n- Lease contract management\n- Maintenance requests\n- Financial reports"
+    "title": "Kamit Immo — rental management",
+    "description": "Kamit Immo is rental management software for owners, landlords and agencies.\n\nThe software brings together properties, tenant records and leases. It supports tracking payments and due dates, issuing rent receipts and consulting expenses or maintenance records."
   },
   "kamit-sales": {
-    "title": "KamitSales",
-    "description": "Sales management and CRM SaaS platform for businesses.\n- Customer relationship management\n- Sales pipeline tracking\n- Quote and invoice generation\n- Product catalog management\n- Sales team performance\n- Revenue analytics"
+    "title": "Kamit Sales",
+    "description": "Kamit Sales is a CRM for small and medium-sized businesses that want to manage prospects, sales and payments in one tool.\n\n### From lead to payment\n\nA Kanban pipeline tracks opportunities by stage. The application also supports quotes, invoices, payment tracking and overdue-payment reminders.\n\n### Sales reporting\n\nDashboards provide access to sales statistics and targets. Kamit Sales is part of the business software suite built by Kamit Digital Solutions."
   },
   "kamit-core": {
-    "title": "KamitCore",
-    "description": "Human resources and project management SaaS platform.\n- Personnel management\n- Payroll processing\n- Project management\n- Time tracking\n- Leave management\n- HRIS features\n- Employee self-service portal"
+    "title": "Kamit Core — operations and HR management",
+    "description": "Kamit Core brings staff records, projects and operational information together in one business management tool.\n\nModules cover personnel records, leave, payroll, time tracking and projects. The product is designed for organisations that want to manage these workflows centrally while keeping visibility by team and activity."
   },
   "prosen-facturation": {
     "title": "ProSen Facturation",
@@ -108,8 +108,8 @@
     "description": "Website for Digaccess, a senegalese company that provides telecommunication services.\n- Home page\n- About page\n- Services page\n- Contact page\n- Blog page\n- Portfolio page\n- Testimonials page"
   },
   "securis": {
-    "title": "Securis Services",
-    "description": "Website for Securis Services, a senegalese company that provides security services.\n- Home page\n- About page\n- Services page\n- Contact page\n- Blog page"
+    "title": "Securis Services — 2024 website",
+    "description": "The earlier Securis Services reference in this portfolio, dated 2024.\n\nThe website presents guarding, event security and officer training. This version uses React and Node.js. The separate 2025 entry documents the Next.js version."
   },
   "kdm": {
     "title": "KDM Group",
@@ -188,68 +188,68 @@
     "description": "Produit Kamit Digital Solutions. Moteur technologique interne de collecte, d'enrichissement et de classification automatique par IA pour soutenir la veille stratégique et la production éditoriale.\n\n**Fonctionnalités**\n- Ingestion automatisée de flux d'informations et données\n- Traitement NLP et classification automatique d'entités\n- Génération d'insights et synthèses de données"
   },
   "ohkas-onesafe": {
-    "title": "OHKAS - Cabinet QSE & OneSafe",
-    "description": "Projet client réalisé par Kamit. Accompagnement digital complet pour le cabinet OHKAS : site vitrine institutionnel et développement de la plateforme SaaS OneSafe dédiée à la prévention des risques QSE."
+    "title": "OHKAS — consultancy website and OneSafe overview",
+    "description": "Digital work for OHKAS covering the consultancy’s public website and the presentation of OneSafe.\n\nThe website explains the consultancy’s work and presents the risk-prevention software to visitors. A separate OneSafe entry covers the software’s use by QSE teams."
   },
   "onesafe-ohkas": {
-    "title": "OneSafe - SaaS QSE par OHKAS",
-    "description": "Projet client réalisé par Kamit. Plateforme SaaS métier de prévention des risques professionnels développée pour OHKAS. Inclut audits QHSE, génération de rapports PDF, signatures tactiles et suivi des plans d'actions."
+    "title": "OneSafe OHKAS — QSE software",
+    "description": "Business application built for OHKAS to support audits and QSE action tracking.\n\nThe software supports recording audit findings, collecting signatures, producing PDF reports and tracking follow-up actions. This entry covers the application, with a separate reference for the consultancy’s public website."
   },
   "site-vigilus-sierra-leone": {
-    "title": "VIGILUS Facilities Sierra Leone",
-    "description": "Projet client réalisé par Kamit. Plateforme web officielle pour l'implantation de VIGILUS Facilities à Freetown (Sierra Leone), présentant les services de sécurité physique, électronique, incendie et Facility Management."
+    "title": "Vigilus Facilities Sierra Leone — Freetown website",
+    "description": "The website for Vigilus in Freetown serves organisations looking for a local security or facility management provider.\n\nThe English-language site covers guarding, electronic security, fire safety and facilities management. Service pages explain the available scope before visitors contact the local team."
   },
   "site-vigilus-dubai": {
-    "title": "VIGILUS International Dubai",
-    "description": "Projet client réalisé par Kamit. Site web institutionnel international pour VIGILUS International LLC-FZ à Dubaï, accompagnant le positionnement global du Groupe et ses services de conseil."
+    "title": "Vigilus International — Dubai website",
+    "description": "Corporate website for Vigilus International LLC-FZ in Dubai, focused on its international advisory and support services.\n\nThe site distinguishes this entity’s activities from the Group’s corporate portal. Visitors can understand the role of the Dubai operation, browse its services and find the relevant contact."
   },
   "site-vigilus-cote-divoire": {
     "title": "Vigilus Côte d’Ivoire — corporate website",
-    "description": "I built the Vigilus Côte d’Ivoire website in Abidjan to present electronic security, fire safety and banking technology services."
+    "description": "I built the Vigilus Côte d’Ivoire website to present electronic security, fire protection and banking technology services in Abidjan.\n\nI organised the content around business needs, including video surveillance, access control and payment equipment. Visitors can move from a specific problem to the relevant service and local contact."
   },
   "site-web-mtech-plus": {
-    "title": "MTech Plus - Site Web",
-    "description": "Projet client réalisé par Kamit. Site vitrine institutionnel moderne pour MTech Plus, partenaire technologique de référence à Dakar spécialisé en monétique, IT, télécoms et sécurité."
+    "title": "MTech Plus — corporate website",
+    "description": "Marketing website for MTech Plus, a Dakar-based company working in banking technology, IT, telecoms and security.\n\nThe project organises the company’s areas of work into public pages and provides an entry point for sales enquiries. It sits alongside the separate MTech Plus invoicing project."
   },
   "logiciel-facturation-mtech-plus": {
     "title": "MTech Plus - Facturation ERP",
-    "description": "Projet client réalisé par Kamit. Application web métier de gestion commerciale, création de devis, facturation automatisée et suivi des paiements développée sur mesure pour MTech Plus."
+    "description": "I built custom invoicing software for MTech Plus, covering the workflow from quotes to payment tracking.\n\n### Sales workflow\n\nThe application brings quote creation, invoice generation and payment tracking into one place. Teams can consult their sales documents and their status in the same tool.\n\n### My scope\n\nI developed the business web application and implemented invoicing automation. The [MTech Plus corporate website](/projects/site-web-mtech-plus) is documented as a separate project."
   },
   "mbt-services-super-app": {
     "title": "MBT Services - Super App",
-    "description": "Projet client réalisé par Kamit. Super application multi-services intégrant VTC, taxi-moto, livraison express, opportunités d'emploi, restauration en ligne et boutiques e-commerce."
+    "description": "I developed the backend and APIs for MBT Services at Kamit. The app brings mobility, delivery, food ordering, shopping and employment opportunities together for users in Senegal.\n\n### My scope\n\nI worked on the workflows connecting customers, drivers, couriers, merchants and administrators. This included provider onboarding, document submission and approval before providers could receive requests.\n\n### Workflows covered\n\n- **Mobility and delivery**: ride-hailing and motorcycle taxi requests, acceptance, cancellation and status updates. The offering also covers rentals and carpooling.\n- **Restaurants and shops**: orders for pickup or delivery, courier tracking and route display based on the order stage.\n- **Employment**: a dedicated area for opportunities within the same app.\n\n### The technical challenge\n\nAn accepted or cancelled request needs to be reflected on both sides. My work covered status transitions, notifications and tracking data supplied to the app, including workflows where a driver or courier uses the app in the background."
   },
   "site-vitrine-vigilus-mobility": {
-    "title": "VIGILUS Mobility",
-    "description": "Projet client réalisé par Kamit. Plateforme web d'acquisition et vitrine de VIGILUS Mobility à Dakar : location de véhicules de prestige, flotte d'entreprise et chauffeurs VIP."
+    "title": "Vigilus Mobility — car rental in Dakar",
+    "description": "I built the Vigilus Mobility car rental website to present its vehicles and transport services in Dakar.\n\nThe site distinguishes rentals with or without a driver and transfer services. It presents vehicle categories and directs visitors to availability enquiries. Content is organised by service and travel need."
   },
   "vigilus-group-site": {
     "title": "Vigilus Group — websites for the Group and its subsidiaries",
-    "description": "As part of my work at Vigilus, I built and redesigned websites for the Group and its subsidiaries. My work covers web development, content architecture by service and market, and technical and local SEO. The corporate portal presents the Group’s locations, industries and services."
+    "description": "I built and redesigned websites for Vigilus Group and its subsidiaries. The corporate portal presents the Group’s services, industries and locations, while local sites address the needs of their markets.\n\n### Development and content structure\n\nThe work involved organising offerings by service and country and linking service pages, locations, news and contact information. Subsidiary sites can present distinct activities such as vehicle rental, real estate or electronic security.\n\n### Search and enquiries\n\nI also worked on technical and local SEO, including page structure and internal linking. The project list below provides links to the sites and their portfolio entries."
   },
   "cooperative-police-platform": {
     "title": "COHAPOL — member management platform",
-    "description": "I developed a business application for the Senegalese National Police housing cooperative to manage members, track contributions and process requests."
+    "description": "I built a business application for the Senegalese National Police housing cooperative. It brings together member records, contribution tracking and request processing.\n\n### The need\n\nThe cooperative needed a tool to connect member files with the administrative work required to maintain them. The work involved organising this information around the cooperative’s day-to-day tasks.\n\n### What I built\n\n- Member management and member-file access.\n- Contribution and request tracking.\n- A dedicated operations application alongside the [public COHAPOL website](/projects/site-web-cooperative-police)."
   },
   "securis-site": {
-    "title": "Securis Services",
-    "description": "Projet client réalisé par Kamit. Site vitrine moderne pour Securis Services, entreprise spécialisée dans le gardiennage, la surveillance et la sécurité privée d'entreprise à Dakar."
+    "title": "Securis Services — 2025 website",
+    "description": "Marketing website built in 2025 for Securis Services, a guarding and surveillance provider in Dakar.\n\nVisitors can explore security services and get in touch. This entry covers the version built with Next.js and React."
   },
   "site-web-cooperative-police": {
     "title": "COHAPOL — National Police housing cooperative website",
     "description": "I built cohapol.com, the public website of the Senegalese National Police housing cooperative. I also developed its member management platform, documented in a separate case study."
   },
   "site-vitrine-vigilus-properties": {
-    "title": "VIGILUS Properties",
-    "description": "Projet client réalisé par Kamit. Plateforme digitale de VIGILUS Properties dédiée à la promotion immobilière, la commercialisation de programmes et la gestion locative à Dakar."
+    "title": "Vigilus Properties — Dakar real estate website",
+    "description": "I built the Vigilus Properties website to present listings and real estate services in Dakar.\n\nProperty pages give visitors access to listing details and contact options. Service pages cover sales, rentals and property management so owners, landlords and people seeking a property can find relevant information."
   },
   "site-vitrine-vigilus-facilities": {
-    "title": "VIGILUS Facilities",
-    "description": "Projet client réalisé par Kamit. Site vitrine de VIGILUS Facilities Sénégal : services d'entretien, sécurité électronique, sécurité incendie, gardiennage et Facility Management."
+    "title": "Vigilus Facilities Senegal — services website",
+    "description": "I built the Senegalese Vigilus Facilities website to present security, cleaning and maintenance for commercial premises.\n\nThe site groups services by discipline so visitors can find a specific offering. The work covers service-page structure, links to editorial content and routes to the relevant enquiry."
   },
   "site-vitrine-vigilus-securite": {
-    "title": "VIGILUS Sécurité",
-    "description": "Projet client réalisé par Kamit. Vitrine digitale de VIGILUS Sécurité au Sénégal, présentant les prestations de gardiennage, surveillance et sécurité événementielle."
+    "title": "Vigilus Sécurité — private security website",
+    "description": "I redesigned the Vigilus Sécurité website to present guarding and surveillance services in Senegal.\n\nThe site connects service pages, industries served and contact information. Navigation covers different business needs, from permanent sites to events, with a structure suited to local search."
   },
   "paxton-securite-website": {
     "title": "Paxton Sécurité - Site Web",
@@ -268,19 +268,19 @@
     "description": "Création de l'identité visuelle complète pour OHKAS, reflétant le professionnalisme et l'expertise du cabinet en QSE (Qualité, Sécurité, Environnement).\n\n**Livrables**\n- Logo principal et déclinaisons\n- Charte graphique détaillée\n- Cartes de visite\n- Plaquette de présentation\n\nL'identité utilise des couleurs évoquant la confiance, la sécurité et l'environnement, avec une approche moderne et professionnelle."
   },
   "mtech-website": {
-    "title": "Mtech Plus - Site Web",
-    "description": "Refonte complète du site web de Mtech Plus, partenaire technologique de confiance offrant des solutions innovantes pour un futur connecté. Site vitrine moderne présentant les quatre domaines d'expertise de l'entreprise.\n\n**Domaines d'Expertise**\n- Monétique : Solutions de paiement électronique\n- Communication Digitale : Stratégies et outils digitaux\n- Informatique : Infrastructure et solutions IT\n- Sécurité : Systèmes de protection et surveillance\n\n**Fonctionnalités**\n- Design moderne et responsive\n- Présentation des services et réalisations\n- Formulaire de contact et demande de devis\n- Blog technique\n- Espace partenaires"
+    "title": "MTech Plus — website redesign project",
+    "description": "Website redesign project for MTech Plus, documented separately from the existing corporate site.\n\nThe work, listed as in development, uses Laravel and Livewire. Its scope includes service pages, project references, technical articles and a quote request form."
   },
   "mtech-erp": {
     "title": "Mtech Plus - ERP",
     "description": "Logiciel de gestion interne développé sur mesure pour Mtech Plus. Solution ERP complète pour la gestion quotidienne de l'entreprise.\n\n**Modules**\n- Gestion des clients et prospects\n- Création et suivi des factures\n- Établissement des devis\n- Gestion des contrats\n- Suivi des projets et tâches\n- Tableau de bord avec KPIs\n- Rapports et exports"
   },
   "site-vitrine-vigilus-nettoyage": {
-    "title": "Vigilus Nettoyage",
-    "description": "I built the Vigilus Nettoyage website in Dakar. It presents office, post-construction and façade cleaning services and gives visitors a route to request a quote."
+    "title": "Vigilus Nettoyage — commercial cleaning website",
+    "description": "I built the Vigilus Nettoyage website for organisations looking for a commercial cleaning provider in Dakar.\n\nThe site distinguishes office cleaning, post-construction cleaning and façade cleaning. Each service page explains its specific scope and directs visitors to a quote request."
   },
   "site-vigilus-guinee": {
-    "title": "Vigilus Guinée",
-    "description": "I built the Vigilus Guinée website to present its security equipment offering in Conakry, including video surveillance and access control."
+    "title": "Vigilus Guinée — security equipment in Conakry",
+    "description": "I built the Vigilus Guinée website to present security equipment to organisations and installers in Conakry.\n\nContent groups CCTV, access control and related equipment by use so visitors can identify a product range and contact the sales team."
   }
 }

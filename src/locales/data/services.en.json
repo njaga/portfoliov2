@@ -11,9 +11,19 @@
       "Content Management Systems",
       "E-commerce solutions"
     ],
-    "duration": "2-8 weeks",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
+  },
+  "api-integration": {
+    "title": "API Development and Integrations",
+    "description": "REST and GraphQL API development in Dakar for websites, mobile apps and business software.",
+    "shortDescription": "APIs, webhooks and integrations",
+    "features": [
+      "REST and GraphQL APIs",
+      "Authentication and access control",
+      "Webhooks and third-party integrations",
+      "API documentation and tests"
+    ],
+    "whatsIncluded": "What’s included"
   },
   "mobile-development": {
     "title": "Mobile Development",
@@ -27,9 +37,7 @@
       "Offline functionality",
       "API integrations"
     ],
-    "duration": "4-12 weeks",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
   },
   "ui-ux-design": {
     "title": "UI/UX Design",
@@ -43,9 +51,7 @@
       "Brand identity design",
       "Design system creation"
     ],
-    "duration": "1-4 weeks",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
   },
   "digital-marketing": {
     "title": "SEO, GEO and growth marketing",
@@ -61,9 +67,7 @@
       "Google Ads management",
       "Email marketing campaigns"
     ],
-    "duration": "Ongoing",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
   },
   "tech-consulting": {
     "title": "Tech Consulting",
@@ -77,9 +81,7 @@
       "Team training & mentoring",
       "Digital transformation strategy"
     ],
-    "duration": "Flexible",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
   },
   "maintenance-support": {
     "title": "Maintenance & Support",
@@ -93,9 +95,7 @@
       "Backup & recovery",
       "24/7 technical support"
     ],
-    "duration": "Ongoing",
-    "whatsIncluded": "What's included:",
-    "durationLabel": "Duration:"
+    "whatsIncluded": "What's included:"
   }
 }
 

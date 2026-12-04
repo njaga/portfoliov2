@@ -25,7 +25,7 @@ export function ServiceItemSimple({ service }: ServiceItemSimpleProps) {
 
   return (
     <Link
-      href="/services"
+      href={`/services/${service.id}`}
       className="group block rounded-xl border border-edge bg-background p-4 transition-all duration-300 hover:border-primary/20 hover:shadow-md"
     >
       <div className="flex items-start gap-3">

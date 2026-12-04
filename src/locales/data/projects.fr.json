@@ -12,32 +12,32 @@
     "description": "Plateforme SaaS modulaire pour la gestion d'entreprise au Sénégal et en Afrique de l'Ouest.\n- KamitFleet : Gestion de flotte et tracking GPS (web & mobile)\n- KamitField : Gestion des équipes terrain (web & mobile)\n- KamitImmo : Gestion immobilière\n- KamitSales : Gestion commerciale et CRM"
   },
   "kamit-fleet": {
-    "title": "KamitFleet",
-    "description": "Plateforme SaaS de gestion de flotte et de tracking GPS pour les entreprises au Sénégal et en Afrique de l'Ouest.\n- Suivi des véhicules en temps réel\n- Optimisation des itinéraires\n- Suivi de la consommation de carburant\n- Gestion des conducteurs\n- Planification de la maintenance\n- Rapports et analyses détaillés\n- Support multi-entreprises"
+    "title": "Kamit Fleet — suivi de flotte",
+    "description": "Kamit Fleet centralise le suivi GPS et les opérations liées aux véhicules pour les entreprises de transport et de services.\n\nLes gestionnaires peuvent consulter la position et l’historique des trajets, suivre les informations liées au carburant et organiser les interventions de maintenance. Une application mobile donne accès aux données de flotte en déplacement."
   },
   "kamit-fleet-mobile": {
-    "title": "KamitFleet Mobile",
+    "title": "Kamit Fleet Mobile",
     "description": "Application mobile native pour le suivi de flotte en temps réel.\n- Localisation des véhicules en temps réel\n- Notifications push pour les alertes\n- Mode hors-ligne avec synchronisation\n- Journaux de trajets des conducteurs\n- Disponible sur iOS et Android"
   },
   "kamit-field": {
-    "title": "KamitField",
-    "description": "Plateforme SaaS de gestion des équipes terrain pour les entreprises avec des opérations sur le terrain.\n- Attribution et suivi des tâches\n- Géolocalisation des agents\n- Gestion des présences\n- Suivi des performances\n- Planification des itinéraires\n- Communication en temps réel"
+    "title": "Kamit Field",
+    "description": "Kamit Field est une application web et mobile pour planifier les missions et suivre le travail des équipes terrain.\n\n### Du planning au rapport\n\nLes responsables planifient les interventions et attribuent les missions. Sur le terrain, les agents peuvent enregistrer leur passage, documenter les tâches et compléter des rapports avec photos ou signatures.\n\n### Usage en mobilité\n\nLe produit couvre le suivi du pointage GPS et la consolidation des rapports pour la supervision. L’[application mobile Kamit Field](/projects/kamit-field-mobile) prévoit aussi un mode hors ligne pour les interventions avec une connexion limitée."
   },
   "kamit-field-mobile": {
-    "title": "KamitField Mobile",
+    "title": "Kamit Field Mobile",
     "description": "Application mobile native pour les équipes terrain.\n- Gestion des tâches en déplacement\n- Pointage GPS entrée/sortie\n- Téléchargement de photos pour les rapports\n- Mode hors-ligne avec synchronisation\n- Notifications push pour les nouvelles missions\n- Disponible sur iOS et Android"
   },
   "kamit-immo": {
-    "title": "KamitImmo",
-    "description": "Plateforme SaaS de gestion immobilière pour propriétaires et agences.\n- Gestion du portefeuille immobilier\n- Gestion des locataires\n- Collecte et suivi des loyers\n- Gestion des contrats de bail\n- Demandes de maintenance\n- Rapports financiers"
+    "title": "Kamit Immo — gestion locative",
+    "description": "Kamit Immo est un logiciel de gestion locative pour les propriétaires, les bailleurs et les agences.\n\nLe logiciel rassemble les biens, les dossiers locataires et les baux. Il permet de suivre les règlements et les échéances, de produire des quittances et de retrouver les informations liées aux dépenses ou à la maintenance."
   },
   "kamit-sales": {
-    "title": "KamitSales",
-    "description": "Plateforme SaaS de gestion commerciale et CRM pour les entreprises.\n- Gestion de la relation client\n- Suivi du pipeline de vente\n- Génération de devis et factures\n- Gestion du catalogue produits\n- Performance de l'équipe commerciale\n- Analyses des revenus"
+    "title": "Kamit Sales",
+    "description": "Kamit Sales est un CRM pour les PME qui veulent suivre leurs prospects, leurs ventes et leurs règlements dans le même outil.\n\n### Du prospect au règlement\n\nLe pipeline commercial en vue Kanban permet de suivre les opportunités par étape. L’outil prend ensuite en charge l’édition de devis et de factures, le suivi des paiements et les rappels d’impayés.\n\n### Pilotage commercial\n\nLes tableaux de bord donnent accès aux statistiques de ventes et aux objectifs. Kamit Sales fait partie de la suite de logiciels métiers développée par Kamit Digital Solutions."
   },
   "kamit-core": {
-    "title": "KamitCore",
-    "description": "Plateforme SaaS de gestion des ressources humaines et de projets.\n- Gestion du personnel\n- Traitement de la paie\n- Gestion de projets\n- Suivi du temps\n- Gestion des congés\n- Fonctionnalités SIRH\n- Portail self-service employé"
+    "title": "Kamit Core — gestion des opérations et des RH",
+    "description": "Kamit Core regroupe les dossiers du personnel, les projets et les informations de suivi dans un logiciel de gestion interne.\n\nLes modules couvrent la gestion du personnel, les congés, la paie, le suivi du temps et le pilotage des projets. Le produit s’adresse aux structures qui veulent centraliser ces tâches tout en gardant une vue par équipe et par activité."
   },
   "prosen-facturation": {
     "title": "ProSen Facturation",
@@ -108,8 +108,8 @@
     "description": "Site web pour Digaccess, une entreprise sénégalaise qui fournit des services de télécommunication.\n- Page d'accueil\n- Page À propos\n- Page Services\n- Page Contact\n- Page Blog\n- Page Portfolio\n- Page Témoignages"
   },
   "securis": {
-    "title": "Securis Services",
-    "description": "Site web pour Securis Services, une entreprise sénégalaise qui fournit des services de sécurité.\n- Page d'accueil\n- Page À propos\n- Page Services\n- Page Contact\n- Page Blog"
+    "title": "Securis Services — site vitrine 2024",
+    "description": "Première référence présentée dans ce portfolio pour Securis Services, datée de 2024.\n\nLe site présente le gardiennage, la sécurité événementielle et la formation des agents. Cette version utilise React et Node.js. Voir la référence distincte de 2025 pour la version Next.js."
   },
   "kdm": {
     "title": "KDM Group",
@@ -188,68 +188,68 @@
     "description": "Produit Kamit Digital Solutions. Moteur technologique interne de collecte, d'enrichissement et de classification automatique par IA pour soutenir la veille stratégique et la production éditoriale.\n\n**Fonctionnalités**\n- Ingestion automatisée de flux d'informations et données\n- Traitement NLP et classification automatique d'entités\n- Génération d'insights et synthèses de données"
   },
   "ohkas-onesafe": {
-    "title": "OHKAS - Cabinet QSE & OneSafe",
-    "description": "Projet client réalisé par Kamit. Accompagnement digital complet pour le cabinet OHKAS : site vitrine institutionnel et développement de la plateforme SaaS OneSafe dédiée à la prévention des risques QSE."
+    "title": "OHKAS — site du cabinet et présentation de OneSafe",
+    "description": "Accompagnement digital du cabinet OHKAS autour de son site public et de la présentation de OneSafe.\n\nLe site explique les activités du cabinet et présente l’outil de prévention des risques à ses visiteurs. La fiche OneSafe développe séparément les usages du logiciel pour les équipes QSE."
   },
   "onesafe-ohkas": {
-    "title": "OneSafe - SaaS QSE par OHKAS",
-    "description": "Projet client réalisé par Kamit. Plateforme SaaS métier de prévention des risques professionnels développée pour OHKAS. Inclut audits QHSE, génération de rapports PDF, signatures tactiles et suivi des plans d'actions."
+    "title": "OneSafe OHKAS — logiciel QSE",
+    "description": "Plateforme métier réalisée pour OHKAS afin d’accompagner les audits et le suivi des actions QSE.\n\nLe logiciel permet de documenter les constats d’audit, de recueillir des signatures, de produire des rapports PDF et de suivre les actions qui en découlent. Cette réalisation porte sur le logiciel, avec une fiche distincte pour la présence publique du cabinet."
   },
   "site-vigilus-sierra-leone": {
-    "title": "VIGILUS Facilities Sierra Leone",
-    "description": "Projet client réalisé par Kamit. Plateforme web officielle pour l'implantation de VIGILUS Facilities à Freetown (Sierra Leone), présentant les services de sécurité physique, électronique, incendie et Facility Management."
+    "title": "Vigilus Facilities Sierra Leone — site de Freetown",
+    "description": "Site de l’implantation de Vigilus à Freetown, destiné aux organisations qui recherchent un prestataire local de sécurité ou de facility management.\n\nLe site organise les offres de gardiennage, de sécurité électronique, d’incendie et de gestion des bâtiments dans une présentation en anglais. Les pages de prestations permettent de comprendre le périmètre proposé avant de contacter l’équipe locale."
   },
   "site-vigilus-dubai": {
-    "title": "VIGILUS International Dubai",
-    "description": "Projet client réalisé par Kamit. Site web institutionnel international pour VIGILUS International LLC-FZ à Dubaï, accompagnant le positionnement global du Groupe et ses services de conseil."
+    "title": "Vigilus International — site de Dubaï",
+    "description": "Site institutionnel de Vigilus International LLC-FZ à Dubaï, consacré à son offre de conseil et d’accompagnement international.\n\nLa présentation distingue les activités de cette entité du portail général du Groupe. Le visiteur peut identifier le rôle de l’implantation, parcourir les domaines d’intervention et trouver le bon point de contact."
   },
   "site-vigilus-cote-divoire": {
     "title": "Vigilus Côte d’Ivoire — site institutionnel",
-    "description": "J’ai développé le site de Vigilus Côte d’Ivoire à Abidjan pour présenter les solutions de sécurité électronique, de sécurité incendie et de monétique."
+    "description": "J’ai développé le site de Vigilus Côte d’Ivoire pour présenter son offre de sécurité électronique, de protection incendie et de monétique à Abidjan.\n\nJ’ai organisé le contenu autour des besoins des entreprises, dont la vidéosurveillance, le contrôle d’accès et les équipements de paiement. Ce découpage permet de passer d’une problématique à la prestation concernée et au contact local."
   },
   "site-web-mtech-plus": {
-    "title": "MTech Plus - Site Web",
-    "description": "Projet client réalisé par Kamit. Site vitrine institutionnel moderne pour MTech Plus, partenaire technologique de référence à Dakar spécialisé en monétique, IT, télécoms et sécurité."
+    "title": "MTech Plus — site institutionnel",
+    "description": "Site vitrine de MTech Plus, entreprise basée à Dakar spécialisée en monétique, informatique, télécoms et sécurité.\n\nLe projet organise les domaines d’intervention en pages de présentation et offre un point de contact pour les demandes commerciales. Il fait partie d’un ensemble de réalisations qui comprend aussi le logiciel de facturation MTech Plus."
   },
   "logiciel-facturation-mtech-plus": {
     "title": "MTech Plus - Facturation ERP",
-    "description": "Projet client réalisé par Kamit. Application web métier de gestion commerciale, création de devis, facturation automatisée et suivi des paiements développée sur mesure pour MTech Plus."
+    "description": "J’ai développé un logiciel de facturation sur mesure pour MTech Plus, du devis au suivi des paiements.\n\n### Le parcours commercial\n\nL’application centralise la création des devis, la production des factures et le suivi des règlements. Les équipes disposent d’un outil commun pour consulter les documents commerciaux et leur état.\n\n### Mon périmètre\n\nMon intervention portait sur le développement de l’application web métier et sur l’automatisation de la facturation. Le [site institutionnel MTech Plus](/projects/site-web-mtech-plus) fait l’objet d’une réalisation distincte."
   },
   "mbt-services-super-app": {
     "title": "MBT Services - Super App",
-    "description": "Projet client réalisé par Kamit. Super application multi-services intégrant VTC, taxi-moto, livraison express, opportunités d'emploi, restauration en ligne et boutiques e-commerce."
+    "description": "J’ai développé le backend et les API de MBT Services chez Kamit. Cette application regroupe mobilité, livraison, restauration, commerce et emploi pour les utilisateurs au Sénégal.\n\n### Mon périmètre\n\nLe travail portait sur les parcours qui relient les clients, les chauffeurs, les livreurs, les commerçants et l’administration. J’ai notamment travaillé sur l’inscription des prestataires, la transmission de leurs justificatifs et leur validation avant l’accès aux demandes.\n\n### Les parcours traités\n\n- **Mobilité et livraison** : demandes de course VTC et taxi-moto, acceptation, annulation et mise à jour du statut. L’offre comprend également la location et le covoiturage.\n- **Restaurants et boutiques** : commandes avec retrait sur place ou livraison, suivi du livreur et affichage de l’itinéraire selon l’étape de la commande.\n- **Emploi** : un espace distinct pour les opportunités, accessible dans la même application.\n\n### Le défi technique\n\nUne annulation ou une acceptation doit se refléter dans les interfaces des deux parties. Mon travail a donc porté sur les transitions de statut, les notifications et les données de suivi transmises à l’application, notamment lorsqu’un chauffeur ou un livreur passe en arrière-plan."
   },
   "site-vitrine-vigilus-mobility": {
-    "title": "VIGILUS Mobility",
-    "description": "Projet client réalisé par Kamit. Plateforme web d'acquisition et vitrine de VIGILUS Mobility à Dakar : location de véhicules de prestige, flotte d'entreprise et chauffeurs VIP."
+    "title": "Vigilus Mobility — location de voitures à Dakar",
+    "description": "J’ai développé le site de location de voitures de Vigilus Mobility pour présenter les véhicules et les services de transport à Dakar.\n\nLe site distingue notamment la location avec ou sans chauffeur et les transferts. Il présente les catégories de véhicules et guide les visiteurs vers la demande de disponibilité. Le contenu est organisé autour des prestations et des besoins de déplacement."
   },
   "vigilus-group-site": {
     "title": "Vigilus Groupe — création des sites web du Groupe et de ses filiales",
-    "description": "Dans le cadre de mon travail chez Vigilus, j’ai créé et refondu les sites du Groupe et de ses filiales. Mon rôle couvre le développement web, l’organisation des contenus par métier et par marché, et le référencement technique et local. Le portail corporate présente les implantations, les secteurs et les offres du Groupe."
+    "description": "J’ai créé et refondu les sites du Groupe Vigilus et de ses filiales. Le portail corporate présente les métiers, les secteurs et les implantations du Groupe, tandis que chaque site local répond aux besoins de son marché.\n\n### Développement et structure éditoriale\n\nLe travail a consisté à organiser les offres par métier et par pays, puis à relier les pages de services, les implantations, les actualités et les contacts. Les sites des filiales peuvent ainsi présenter des activités différentes, comme la location automobile, l’immobilier ou la sécurité électronique.\n\n### Référencement et accès au contact\n\nJ’ai également travaillé sur le référencement technique et local, notamment la structure des pages et le maillage interne. La liste des réalisations ci-dessous donne accès aux sites et à leurs fiches."
   },
   "cooperative-police-platform": {
     "title": "COHAPOL — plateforme de gestion des adhérents",
-    "description": "J’ai développé pour la Coopérative d’habitat de la Police nationale du Sénégal une plateforme métier pour la gestion des adhérents, le suivi des cotisations et le traitement des demandes."
+    "description": "J’ai développé une plateforme métier pour la Coopérative d’habitat de la Police nationale du Sénégal. Elle réunit la gestion des adhérents, le suivi des cotisations et le traitement des demandes.\n\n### Le besoin\n\nLa coopérative avait besoin d’un outil pour rapprocher les dossiers des adhérents et les opérations liées à leur suivi. Le travail consistait à structurer ces informations autour des tâches de gestion de la coopérative.\n\n### Ce que j’ai réalisé\n\n- Gestion des adhérents et consultation de leurs dossiers.\n- Suivi des cotisations et des demandes.\n- Développement d’une plateforme métier distincte du site public [cohapol.com](/projects/site-web-cooperative-police)."
   },
   "securis-site": {
-    "title": "Securis Services",
-    "description": "Projet client réalisé par Kamit. Site vitrine moderne pour Securis Services, entreprise spécialisée dans le gardiennage, la surveillance et la sécurité privée d'entreprise à Dakar."
+    "title": "Securis Services — site vitrine 2025",
+    "description": "Site vitrine réalisé en 2025 pour Securis Services, spécialiste du gardiennage et de la surveillance à Dakar.\n\nLes visiteurs disposent d’un point d’entrée pour consulter les prestations de sécurité et prendre contact. Cette fiche présente la version développée avec Next.js et React."
   },
   "site-web-cooperative-police": {
     "title": "COHAPOL — site web de la Coopérative d’habitat de la Police nationale",
     "description": "J’ai développé le site institutionnel cohapol.com pour la Coopérative d’habitat de la Police nationale du Sénégal. Le site constitue son point d’information public. Le projet comprend aussi une plateforme métier de gestion des adhérents, présentée dans une fiche distincte."
   },
   "site-vitrine-vigilus-properties": {
-    "title": "VIGILUS Properties",
-    "description": "Projet client réalisé par Kamit. Plateforme digitale de VIGILUS Properties dédiée à la promotion immobilière, la commercialisation de programmes et la gestion locative à Dakar."
+    "title": "Vigilus Properties — site immobilier à Dakar",
+    "description": "J’ai développé le site de Vigilus Properties pour présenter les offres immobilières, les biens et les services de l’agence à Dakar.\n\nLes fiches de biens donnent un accès direct à la description de l’offre et au contact. Les pages de services distinguent les besoins des propriétaires, bailleurs et personnes à la recherche d’un bien, avec des contenus consacrés à la vente, à la location et à la gestion."
   },
   "site-vitrine-vigilus-facilities": {
-    "title": "VIGILUS Facilities",
-    "description": "Projet client réalisé par Kamit. Site vitrine de VIGILUS Facilities Sénégal : services d'entretien, sécurité électronique, sécurité incendie, gardiennage et Facility Management."
+    "title": "Vigilus Facilities Sénégal — site de services",
+    "description": "J’ai développé le site sénégalais de Vigilus Facilities pour présenter la sécurité, l’entretien et la maintenance des sites professionnels.\n\nLe site sépare les offres par métier et permet de consulter les services correspondant à un besoin précis. Le travail couvre la structuration des pages de prestations, le maillage avec les contenus éditoriaux et l’orientation vers la prise de contact."
   },
   "site-vitrine-vigilus-securite": {
-    "title": "VIGILUS Sécurité",
-    "description": "Projet client réalisé par Kamit. Vitrine digitale de VIGILUS Sécurité au Sénégal, présentant les prestations de gardiennage, surveillance et sécurité événementielle."
+    "title": "Vigilus Sécurité — site de sécurité privée",
+    "description": "J’ai refondu le site de Vigilus Sécurité pour présenter les prestations de gardiennage et de surveillance au Sénégal.\n\nLe parcours relie les pages de prestations, les secteurs desservis et le contact. La navigation donne accès aux différents besoins des entreprises, des sites permanents aux événements, avec une structure adaptée au référencement local."
   },
   "paxton-securite-website": {
     "title": "Paxton Sécurité - Site Web",
@@ -268,19 +268,19 @@
     "description": "Création de l'identité visuelle complète pour OHKAS, reflétant le professionnalisme et l'expertise du cabinet en QSE (Qualité, Sécurité, Environnement).\n\n**Livrables**\n- Logo principal et déclinaisons\n- Charte graphique détaillée\n- Cartes de visite\n- Plaquette de présentation\n\nL'identité utilise des couleurs évoquant la confiance, la sécurité et l'environnement, avec une approche moderne et professionnelle."
   },
   "mtech-website": {
-    "title": "Mtech Plus - Site Web",
-    "description": "Refonte complète du site web de Mtech Plus, partenaire technologique de confiance offrant des solutions innovantes pour un futur connecté. Site vitrine moderne présentant les quatre domaines d'expertise de l'entreprise.\n\n**Domaines d'Expertise**\n- Monétique : Solutions de paiement électronique\n- Communication Digitale : Stratégies et outils digitaux\n- Informatique : Infrastructure et solutions IT\n- Sécurité : Systèmes de protection et surveillance\n\n**Fonctionnalités**\n- Design moderne et responsive\n- Présentation des services et réalisations\n- Formulaire de contact et demande de devis\n- Blog technique\n- Espace partenaires"
+    "title": "MTech Plus — projet de refonte web",
+    "description": "Projet de refonte du site MTech Plus, distinct du site institutionnel répertorié dans le portfolio.\n\nLe projet, présenté en cours de développement, s’appuie sur Laravel et Livewire. Son périmètre comprend les pages dédiées aux offres, la présentation des réalisations, un blog technique et un formulaire de demande de devis."
   },
   "mtech-erp": {
     "title": "Mtech Plus - ERP",
     "description": "Logiciel de gestion interne développé sur mesure pour Mtech Plus. Solution ERP complète pour la gestion quotidienne de l'entreprise.\n\n**Modules**\n- Gestion des clients et prospects\n- Création et suivi des factures\n- Établissement des devis\n- Gestion des contrats\n- Suivi des projets et tâches\n- Tableau de bord avec KPIs\n- Rapports et exports"
   },
   "site-vitrine-vigilus-nettoyage": {
-    "title": "Vigilus Nettoyage",
-    "description": "J’ai développé le site Vigilus Nettoyage à Dakar. Il présente les prestations de nettoyage de bureaux, de fin de chantier et de façades, avec un accès aux demandes de devis."
+    "title": "Vigilus Nettoyage — site de nettoyage professionnel",
+    "description": "J’ai développé le site de Vigilus Nettoyage pour les entreprises qui cherchent un prestataire de nettoyage à Dakar.\n\nLes pages distinguent des interventions comme l’entretien de bureaux, le nettoyage après chantier et le nettoyage de façades. Chaque offre apporte un contexte propre à la prestation et mène vers une demande de devis."
   },
   "site-vigilus-guinee": {
-    "title": "Vigilus Guinée",
-    "description": "J’ai développé le site de Vigilus Guinée pour présenter son offre d’équipements de sécurité à Conakry, dont la vidéosurveillance et le contrôle d’accès."
+    "title": "Vigilus Guinée — équipements de sécurité à Conakry",
+    "description": "J’ai développé le site de Vigilus Guinée pour présenter ses équipements de sécurité aux entreprises et installateurs de Conakry.\n\nLes contenus organisent l’offre autour de la vidéosurveillance, du contrôle d’accès et des équipements associés. L’objectif est de faciliter l’identification d’une gamme et l’accès à l’équipe commerciale."
   }
 }

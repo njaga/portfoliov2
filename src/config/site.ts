@@ -28,6 +28,10 @@ export const MAIN_NAV: NavItem[] = [
     href: "/services",
   },
   {
+    title: "Industries",
+    href: "/secteurs",
+  },
+  {
     title: "Blog",
     href: "/blog",
   },

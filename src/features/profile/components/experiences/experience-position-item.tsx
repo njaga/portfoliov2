@@ -32,43 +32,43 @@ export function ExperiencePositionItem({
 
   return (
     <AccordionPrimitive.Item value={position.id} asChild>
-      <div className="relative last:before:absolute last:before:h-full last:before:w-4 last:before:bg-background">
-        <AccordionPrimitive.Trigger className="group/experience block w-full text-left select-none [&[data-state=open]_.lucide-chevron-down]:rotate-180">
-          <div className="relative z-1 mb-1 flex items-center gap-3 bg-background">
-            <div className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-              <ExperienceIcon className="size-4" icon={position.icon} />
-            </div>
-
-            <h4 className="flex-1 font-heading font-medium text-balance decoration-ring underline-offset-4 group-hover/experience:underline">
-              {title}
-            </h4>
-
-            <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-300" />
-          </div>
-
-          <p className="flex items-center gap-2 pl-9 text-sm text-muted-foreground">
-            {employmentType && (
-              <>
-                <span>{employmentType}</span>
-                <span className="flex h-4 w-px shrink-0 bg-border" />
-              </>
-            )}
-
-            <span>{year}</span>
-          </p>
-        </AccordionPrimitive.Trigger>
+      <div className="min-w-0 rounded-xl border border-edge">
+        <AccordionPrimitive.Header asChild>
+          <h4>
+            <AccordionPrimitive.Trigger className="group/experience flex min-h-14 w-full items-start gap-3 rounded-xl p-3 text-left sm:p-4">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+                <ExperienceIcon className="size-4" icon={position.icon} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-heading text-sm leading-snug font-semibold sm:text-base">
+                  {title}
+                </span>
+                <span className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs text-muted-foreground sm:text-sm">
+                  {employmentType && <span>{employmentType}</span>}
+                  <span>{year}</span>
+                </span>
+              </span>
+              <ChevronDownIcon
+                className="mt-1 size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/experience:rotate-180 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
+            </AccordionPrimitive.Trigger>
+          </h4>
+        </AccordionPrimitive.Header>
 
         <AccordionPrimitive.Content className="overflow-hidden duration-300 data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down">
           {description && (
-            <Prose className="pt-2 pl-9">
+            <Prose className="prose-sm max-w-[72ch] min-w-0 px-3 pb-2 break-words sm:px-4 sm:pl-[3.75rem]">
               <MarkdownClient>{description}</MarkdownClient>
             </Prose>
           )}
 
           {Array.isArray(skills) && skills.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 pt-2 pl-9">
+            <div className="flex flex-wrap gap-1.5 px-3 pt-1 pb-3 sm:px-4 sm:pl-[3.75rem]">
               {skills.map((skill) => (
-                <Tag key={skill}>{skill}</Tag>
+                <Tag key={skill} className="max-w-full whitespace-normal">
+                  {skill}
+                </Tag>
               ))}
             </div>
           )}

@@ -61,7 +61,7 @@ export const SiteHeader = () => {
             <CommandMenu />
             <LanguageSwitcher />
             <ToggleTheme />
-            <MobileNav className="sm:hidden" items={translatedNav} />
+            <MobileNav className="md:hidden" items={translatedNav} />
           </div>
         </div>
       </SiteHeaderWrapper>

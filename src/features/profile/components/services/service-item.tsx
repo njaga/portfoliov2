@@ -1,7 +1,8 @@
 "use client";
 
-import { CheckIcon, ClockIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon } from "lucide-react";
 
+import Link from "@/components/localized-link";
 import { useTranslation } from "@/hooks/use-translation";
 import { defaultLocale } from "@/lib/i18n";
 import { getTranslatedService } from "@/lib/translations";
@@ -20,12 +21,10 @@ export function ServiceItem({ service }: ServiceItemProps) {
   const title = serviceTranslation?.title || service.title;
   const description = serviceTranslation?.description || service.description;
   const features = serviceTranslation?.features || service.features;
-  const duration = serviceTranslation?.duration || service.duration;
   const whatsIncluded = serviceTranslation?.whatsIncluded || "What's included:";
-  const durationLabel = serviceTranslation?.durationLabel || "Duration:";
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-edge bg-background p-6 transition-all duration-300 hover:border-primary/20 hover:shadow-lg">
+    <div className="group relative flex flex-col overflow-hidden rounded-xl border border-edge bg-background p-6 transition-all duration-300 hover:border-primary/20 hover:shadow-lg">
       {/* Header */}
       <div className="mb-4 flex items-start justify-between">
         <div className="flex items-center gap-3">
@@ -59,17 +58,11 @@ export function ServiceItem({ service }: ServiceItemProps) {
         </ul>
       </div>
 
-      {/* Duration */}
-      {duration && (
-        <div className="border-t border-edge pt-4">
-          <div className="flex items-center gap-1 text-sm text-muted-foreground">
-            <ClockIcon className="h-4 w-4" />
-            <span>
-              {durationLabel} {duration}
-            </span>
-          </div>
-        </div>
-      )}
+      <Link href={`/services/${service.id}`} className="portfolio-text-link mt-auto">
+        {currentLocale === "fr" ? "Voir la prestation" : "View service"}
+        <ArrowRightIcon size={16} aria-hidden="true" />
+        <span className="sr-only"> — {title}</span>
+      </Link>
 
       {/* Hover effect */}
       <div className="absolute inset-0 -z-1 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

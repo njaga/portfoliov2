@@ -45,7 +45,7 @@ export default function Page() {
       <div className="relative">
         {/* Contact Information Cards */}
         <div className="portfolio-section">
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-5xl">
             <h2 className="mb-4 font-heading text-lg font-medium">
               {translations.contact.getInTouch}
             </h2>
@@ -170,10 +170,8 @@ export default function Page() {
         )}
 
         {/* Contact Form Section */}
-        <div className="p-4">
-          <div className="mx-auto max-w-2xl">
-            <ContactForm />
-          </div>
+        <div className="mx-auto max-w-5xl px-2 sm:px-4">
+          <ContactForm />
         </div>
       </div>
 
