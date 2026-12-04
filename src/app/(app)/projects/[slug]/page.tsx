@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import React from "react";
 
 import Link from "@/components/localized-link";
+import { MarkdownClient } from "@/components/markdown";
 import { Tag } from "@/components/ui/tag";
 import { Prose } from "@/components/ui/typography";
 import {
@@ -121,36 +122,7 @@ export default function ProjectDetailPage({
             </PanelHeader>
             <PanelContent className="border-t border-dashed border-edge">
               <Prose className="prose-sm max-w-[72ch] sm:prose-base">
-                {projectDescription.includes("- ") ? (
-                  <>
-                    {(() => {
-                      const lines = projectDescription.split(/\r?\n/);
-                      const firstLine = lines[0];
-                      const bulletLines = lines.filter((line) =>
-                        line.trim().startsWith("-")
-                      );
-
-                      return (
-                        <>
-                          {firstLine && (
-                            <p className="mb-4 font-medium text-foreground">
-                              {firstLine}
-                            </p>
-                          )}
-                          <ul className="space-y-2">
-                            {bulletLines.map((line) => (
-                              <li key={line} className="text-muted-foreground">
-                                {line.replace(/^\s*-\s*/, "")}
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      );
-                    })()}
-                  </>
-                ) : (
-                  <p className="text-muted-foreground">{projectDescription}</p>
-                )}
+                <MarkdownClient>{projectDescription}</MarkdownClient>
               </Prose>
             </PanelContent>
           </Panel>

@@ -53,19 +53,26 @@ export function ContactForm() {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const [captchaToken, setCaptchaToken] = useState("");
   const [scriptReady, setScriptReady] = useState(false);
+  const [captchaError, setCaptchaError] = useState(false);
   const widgetContainer = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!siteKey || !scriptReady || !widgetContainer.current || widgetId.current) return;
+    if (isSubmitted || !siteKey || !scriptReady || !widgetContainer.current || widgetId.current) return;
     const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
     if (!api) return;
 
     const id = api.render(widgetContainer.current, {
       sitekey: siteKey,
-      callback: (token: string) => setCaptchaToken(token),
+      callback: (token: string) => {
+        setCaptchaError(false);
+        setCaptchaToken(token);
+      },
       "expired-callback": () => setCaptchaToken(""),
-      "error-callback": () => setCaptchaToken(""),
+      "error-callback": () => {
+        setCaptchaError(true);
+        setCaptchaToken("");
+      },
       language: "auto",
     });
     widgetId.current = id;
@@ -74,7 +81,7 @@ export function ContactForm() {
       api.remove(id);
       widgetId.current = null;
     };
-  }, [siteKey, scriptReady]);
+  }, [isSubmitted, siteKey, scriptReady]);
 
   const resetCaptcha = () => {
     const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
@@ -209,7 +216,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-edge bg-background/50 p-4">
+    <div className="space-y-4 rounded-xl border border-edge bg-background/50 p-4 sm:p-7 lg:p-9">
       <div className="mb-4">
         <h2 className="mb-4 flex items-center gap-2 font-heading text-lg font-medium">
           <MailIcon className="h-5 w-5 text-muted-foreground" />
@@ -217,7 +224,7 @@ export function ContactForm() {
         </h2>
       </div>
 
-      <form className="space-y-5" onSubmit={handleSubmit}>
+      <form className="grid grid-cols-1 gap-5 sm:grid-cols-2" onSubmit={handleSubmit}>
         <div className="space-y-2">
           <label
             htmlFor="name"
@@ -231,6 +238,7 @@ export function ContactForm() {
               type="text"
               id="name"
               name="name"
+              autoComplete="name"
               value={formData.name}
               onChange={handleInputChange}
               className="w-full rounded-lg border border-edge bg-background py-3 pr-4 pl-11 text-sm transition-all placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -254,6 +262,7 @@ export function ContactForm() {
               type="email"
               id="email"
               name="email"
+              autoComplete="email"
               value={formData.email}
               onChange={handleInputChange}
               className="w-full rounded-lg border border-edge bg-background py-3 pr-4 pl-11 text-sm transition-all placeholder:text-muted-foreground/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -264,7 +273,7 @@ export function ContactForm() {
           </div>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 sm:col-span-2">
           <label
             htmlFor="subject"
             className="block text-sm font-medium text-foreground"
@@ -284,7 +293,7 @@ export function ContactForm() {
           />
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-2 sm:col-span-2">
           <label
             htmlFor="message"
             className="block text-sm font-medium text-foreground"
@@ -316,24 +325,30 @@ export function ContactForm() {
               src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
               strategy="afterInteractive"
               onReady={() => setScriptReady(true)}
+              onError={() => setCaptchaError(true)}
             />
-            <div className="space-y-2">
+            <div className="space-y-2 sm:col-span-2">
               <p className="text-sm font-medium">{translations.contact.securityCheck}</p>
               <div ref={widgetContainer} aria-label={translations.contact.securityCheck} />
             </div>
           </>
-        ) : (
-          <p role="alert" className="text-sm text-muted-foreground">
+        ) : null}
+
+        {(!siteKey || captchaError) && (
+          <p role="status" className="text-sm text-muted-foreground sm:col-span-2">
             {locale === "en"
-              ? "The contact form is temporarily unavailable. Please contact me by email."
-              : "Le formulaire est temporairement indisponible. Contactez-moi par email."}
+              ? "Security verification is unavailable. You can reach me directly at "
+              : "La vérification de sécurité est indisponible. Tu peux me joindre directement à "}
+            <a href="mailto:contact@ndiagandiaye.com" className="underline underline-offset-4">
+              contact@ndiagandiaye.com
+            </a>.
           </p>
         )}
 
         <button
           type="submit"
           disabled={isSubmitting || !siteKey || !captchaToken}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md focus:ring-2 focus:ring-primary/50 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-all sm:col-span-2 hover:bg-primary/90 hover:shadow-md focus:ring-2 focus:ring-primary/50 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isSubmitting ? (
             <>

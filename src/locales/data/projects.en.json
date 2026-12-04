@@ -21,7 +21,7 @@
   },
   "kamit-field": {
     "title": "KamitField",
-    "description": "Field team management SaaS platform for businesses with on-the-ground operations.\n- Task assignment and tracking\n- Agent geolocation\n- Attendance management\n- Performance monitoring\n- Route planning\n- Real-time communication"
+    "description": "Kamit Field is a web and mobile application for planning jobs and tracking field-team work.\n\n### From scheduling to reporting\n\nManagers schedule jobs and assign tasks. In the field, staff can record visits, document work and complete reports with photos or signatures.\n\n### Mobile use\n\nThe product covers GPS attendance and report consolidation for supervisors. The [Kamit Field mobile app](/projects/kamit-field-mobile) also provides an offline mode for jobs with limited connectivity."
   },
   "kamit-field-mobile": {
     "title": "KamitField Mobile",
@@ -33,7 +33,7 @@
   },
   "kamit-sales": {
     "title": "KamitSales",
-    "description": "Sales management and CRM SaaS platform for businesses.\n- Customer relationship management\n- Sales pipeline tracking\n- Quote and invoice generation\n- Product catalog management\n- Sales team performance\n- Revenue analytics"
+    "description": "Kamit Sales is a CRM for small and medium-sized businesses that want to manage prospects, sales and payments in one tool.\n\n### From lead to payment\n\nA Kanban pipeline tracks opportunities by stage. The application also supports quotes, invoices, payment tracking and overdue-payment reminders.\n\n### Sales reporting\n\nDashboards provide access to sales statistics and targets. Kamit Sales is part of the business software suite built by Kamit Digital Solutions."
   },
   "kamit-core": {
     "title": "KamitCore",
@@ -213,11 +213,11 @@
   },
   "logiciel-facturation-mtech-plus": {
     "title": "MTech Plus - Facturation ERP",
-    "description": "Projet client réalisé par Kamit. Application web métier de gestion commerciale, création de devis, facturation automatisée et suivi des paiements développée sur mesure pour MTech Plus."
+    "description": "I built custom invoicing software for MTech Plus, covering the workflow from quotes to payment tracking.\n\n### Sales workflow\n\nThe application brings quote creation, invoice generation and payment tracking into one place. Teams can consult their sales documents and their status in the same tool.\n\n### My scope\n\nI developed the business web application and implemented invoicing automation. The [MTech Plus corporate website](/projects/site-web-mtech-plus) is documented as a separate project."
   },
   "mbt-services-super-app": {
     "title": "MBT Services - Super App",
-    "description": "Projet client réalisé par Kamit. Super application multi-services intégrant VTC, taxi-moto, livraison express, opportunités d'emploi, restauration en ligne et boutiques e-commerce."
+    "description": "I developed the backend and APIs for MBT Services at Kamit. The app brings mobility, delivery, food ordering, shopping and employment opportunities together for users in Senegal.\n\n### My scope\n\nI worked on the workflows connecting customers, drivers, couriers, merchants and administrators. This included provider onboarding, document submission and approval before providers could receive requests.\n\n### Workflows covered\n\n- **Mobility and delivery**: ride-hailing and motorcycle taxi requests, acceptance, cancellation and status updates. The offering also covers rentals and carpooling.\n- **Restaurants and shops**: orders for pickup or delivery, courier tracking and route display based on the order stage.\n- **Employment**: a dedicated area for opportunities within the same app.\n\n### The technical challenge\n\nAn accepted or cancelled request needs to be reflected on both sides. My work covered status transitions, notifications and tracking data supplied to the app, including workflows where a driver or courier uses the app in the background."
   },
   "site-vitrine-vigilus-mobility": {
     "title": "VIGILUS Mobility",
@@ -225,11 +225,11 @@
   },
   "vigilus-group-site": {
     "title": "Vigilus Group — websites for the Group and its subsidiaries",
-    "description": "As part of my work at Vigilus, I built and redesigned websites for the Group and its subsidiaries. My work covers web development, content architecture by service and market, and technical and local SEO. The corporate portal presents the Group’s locations, industries and services."
+    "description": "I built and redesigned websites for Vigilus Group and its subsidiaries. The corporate portal presents the Group’s services, industries and locations, while local sites address the needs of their markets.\n\n### Development and content structure\n\nThe work involved organising offerings by service and country and linking service pages, locations, news and contact information. Subsidiary sites can present distinct activities such as vehicle rental, real estate or electronic security.\n\n### Search and enquiries\n\nI also worked on technical and local SEO, including page structure and internal linking. The project list below provides links to the sites and their portfolio entries."
   },
   "cooperative-police-platform": {
     "title": "COHAPOL — member management platform",
-    "description": "I developed a business application for the Senegalese National Police housing cooperative to manage members, track contributions and process requests."
+    "description": "I built a business application for the Senegalese National Police housing cooperative. It brings together member records, contribution tracking and request processing.\n\n### The need\n\nThe cooperative needed a tool to connect member files with the administrative work required to maintain them. The work involved organising this information around the cooperative’s day-to-day tasks.\n\n### What I built\n\n- Member management and member-file access.\n- Contribution and request tracking.\n- A dedicated operations application alongside the [public COHAPOL website](/projects/site-web-cooperative-police)."
   },
   "securis-site": {
     "title": "Securis Services",
