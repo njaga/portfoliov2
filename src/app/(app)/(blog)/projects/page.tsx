@@ -128,9 +128,6 @@ export default function Page() {
                   <h2 className="font-heading text-2xl font-semibold">
                     {group.title}
                   </h2>
-                  <span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-                    {group.projects.length}
-                  </span>
                 </div>
                 <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
                   {group.description}
@@ -148,32 +145,10 @@ export default function Page() {
                   const projectDescription =
                     projectTranslation?.description || Project.description;
 
-                  let descContent = null;
-                  if (projectDescription) {
-                    if (projectDescription.includes("- ")) {
-                      const lines = projectDescription.split(/\r?\n/);
-                      const firstLine = lines[0];
-                      const bulletLines = lines.filter((line) =>
-                        line.trim().startsWith("-")
-                      );
-                      descContent = (
-                        <>
-                          <p className="mb-1 line-clamp-1 font-medium">
-                            {firstLine}
-                          </p>
-                          <ul className="list-disc pl-5 text-xs text-muted-foreground">
-                            {bulletLines.slice(0, 2).map((line) => (
-                              <li key={line}>{line.replace(/^\s*-\s*/, "")}</li>
-                            ))}
-                          </ul>
-                        </>
-                      );
-                    } else {
-                      descContent = (
-                        <p className="line-clamp-2">{projectDescription}</p>
-                      );
-                    }
-                  }
+                  const summary = projectDescription?.split(/\r?\n/, 1)[0];
+                  const skills = Project.skills
+                    .filter((skill) => skill !== "Company Project" && skill !== "Client Project")
+                    .slice(0, 3);
 
                   return (
                     <Link
@@ -190,37 +165,15 @@ export default function Page() {
                         <p className="text-sm text-muted-foreground">
                           {Project.time}
                         </p>
-                        {descContent}
+                        {summary && (
+                          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{summary}</p>
+                        )}
                         <div className="mt-2 flex flex-wrap gap-1">
-                          {Project.skills
-                            .filter(
-                              (skill) =>
-                                skill !== "Company Project" &&
-                                skill !== "Client Project"
-                            )
-                            .slice(0, 4)
-                            .map((skill) => (
-                              <span
-                                key={skill}
-                                className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground"
-                              >
-                                {skill}
-                              </span>
-                            ))}
-                          {Project.skills.filter(
-                            (skill) =>
-                              skill !== "Company Project" &&
-                              skill !== "Client Project"
-                          ).length > 4 && (
-                            <span className="rounded-md bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
-                              +
-                              {Project.skills.filter(
-                                (skill) =>
-                                  skill !== "Company Project" &&
-                                  skill !== "Client Project"
-                              ).length - 4}
+                          {skills.map((skill) => (
+                            <span key={skill} className="rounded-full border border-edge px-2 py-0.5 text-xs text-muted-foreground">
+                              {skill}
                             </span>
-                          )}
+                          ))}
                         </div>
                       </div>
                     </Link>
