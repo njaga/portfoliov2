@@ -81,8 +81,8 @@ export function BlogPostContent({
         </div>
       )}
 
-      <div className="px-5 sm:px-10">
-        <div className="mx-auto max-w-[65ch]">
+      <div className="px-4 sm:px-8 lg:px-10">
+        <div className="mx-auto min-w-0 max-w-[74ch]">
           {toc.length > 2 && (
             <div className="mb-8">
               <InlineTOC items={toc}>{copy.toc}</InlineTOC>
