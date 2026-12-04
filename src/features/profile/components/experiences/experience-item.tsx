@@ -17,8 +17,8 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
         </h3>
 
         {experience.current && (
-          <span className="relative flex items-center justify-center">
-            <span className="absolute inline-flex size-3 animate-ping rounded-full bg-info opacity-50"></span>
+          <span className="relative flex shrink-0 items-center justify-center" aria-hidden="true">
+            <span className="absolute inline-flex size-3 motion-safe:animate-ping rounded-full bg-info opacity-50"></span>
             <span className="relative inline-flex size-2 rounded-full bg-info"></span>
           </span>
         )}
