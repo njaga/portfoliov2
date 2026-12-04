@@ -6,9 +6,8 @@ import {
   ChevronRightIcon,
   ExternalLinkIcon,
 } from "lucide-react";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import React, { useState } from "react";
+import React from "react";
 
 import Link from "@/components/localized-link";
 import { Tag } from "@/components/ui/tag";
@@ -19,6 +18,7 @@ import {
   PanelHeader,
   PanelTitle,
 } from "@/features/profile/components/panel";
+import { ProjectGallery } from "@/features/profile/components/project-gallery";
 import { PROJECTS, vigilusProjectIds } from "@/features/profile/data/projects";
 import type { Project } from "@/features/profile/types/projects";
 import { useTranslation } from "@/hooks/use-translation";
@@ -58,8 +58,6 @@ export default function ProjectDetailPage({
 }) {
   const { slug } = React.use(params);
   const { t, locale, mounted } = useTranslation();
-  const [zoomImg, setZoomImg] = useState<string | null>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const project = getProjectBySlug(slug);
   if (!project) return notFound();
@@ -85,45 +83,34 @@ export default function ProjectDetailPage({
   const previousTitle = previousTranslation?.title || previous?.title || "";
   const nextTitle = nextTranslation?.title || next?.title || "";
 
-  // Prepare gallery images
-  let galleryImages: string[] = [];
-  if (project.logo && project.images) {
-    galleryImages = [
-      project.logo,
-      ...project.images.filter((img) => img !== project.logo),
-    ];
-  } else if (project.images) {
-    galleryImages = project.images;
-  } else if (project.logo) {
-    galleryImages = [project.logo];
-  }
-
-  const goToNextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % galleryImages.length);
-  };
-
-  const goToPreviousImage = () => {
-    setCurrentImageIndex(
-      (prev) => (prev - 1 + galleryImages.length) % galleryImages.length
-    );
-  };
-
   return (
     <div className="portfolio-shell space-y-4 pb-10">
-      <header className="portfolio-page-heading">
+      <header className="showcase-intro showcase-detail-intro">
         <Link href="/projects" className="portfolio-text-link">
           <ArrowLeftIcon size={16} aria-hidden="true" />
           {currentLocale === "fr" ? "Toutes les réalisations" : "All projects"}
         </Link>
         <h1>{projectTitle}</h1>
-        <p>{project.time}
-          {project.skills.includes("Client Project") && ` · ${translations.common.clientProject}`}
-          {project.skills.includes("Company Project") && ` · ${translations.common.companyProject}`}
-          {project.status === "in-development" && ` · ${translations.common.inDevelopment}`}
+        <p>
+          {project.time}
+          {project.skills.includes("Client Project") &&
+            ` · ${translations.common.clientProject}`}
+          {project.skills.includes("Company Project") &&
+            ` · ${translations.common.companyProject}`}
+          {project.status === "in-development" &&
+            ` · ${translations.common.inDevelopment}`}
           {project.status === "standby" && ` · ${translations.common.standby}`}
-          {project.status === "coming-soon" && ` · ${translations.common.comingSoon}`}
+          {project.status === "coming-soon" &&
+            ` · ${translations.common.comingSoon}`}
         </p>
       </header>
+
+      <ProjectGallery
+        key={slug}
+        project={project}
+        title={projectTitle}
+        locale={currentLocale}
+      />
 
       {/* Description Panel */}
       {projectDescription && (
@@ -133,7 +120,7 @@ export default function ProjectDetailPage({
               <PanelTitle className="text-lg">Description</PanelTitle>
             </PanelHeader>
             <PanelContent className="border-t border-dashed border-edge">
-              <Prose className="prose-sm sm:prose-base">
+              <Prose className="prose-sm max-w-[72ch] sm:prose-base">
                 {projectDescription.includes("- ") ? (
                   <>
                     {(() => {
@@ -174,25 +161,49 @@ export default function ProjectDetailPage({
       {project.id === "vigilus-group-site" && (
         <Panel>
           <PanelHeader>
-            <PanelTitle>{currentLocale === "fr" ? "Sites Vigilus que j’ai réalisés" : "Vigilus websites I built"}</PanelTitle>
+            <PanelTitle>
+              {currentLocale === "fr"
+                ? "Sites Vigilus que j’ai réalisés"
+                : "Vigilus websites I built"}
+            </PanelTitle>
           </PanelHeader>
           <PanelContent className="space-y-3">
             <ul className="space-y-2">
-              {PROJECTS.filter(({ id }) => vigilusProjectIds.includes(id)).map((site) => (
-                <li key={site.id} className="flex flex-wrap items-baseline gap-x-3">
-                  <a href={site.link} className="font-medium underline underline-offset-4">
-                    {new URL(site.link).hostname}
-                  </a>
-                  {site.id !== project.id && (
-                    <Link href={`/projects/${site.id}`} className="text-sm text-muted-foreground underline underline-offset-4">
-                      {site.title}
-                    </Link>
-                  )}
-                </li>
-              ))}
+              {PROJECTS.filter(({ id }) => vigilusProjectIds.includes(id)).map(
+                (site) => (
+                  <li
+                    key={site.id}
+                    className="flex flex-wrap items-baseline gap-x-3"
+                  >
+                    <a
+                      href={site.link}
+                      className="font-medium underline underline-offset-4"
+                    >
+                      {new URL(site.link).hostname}
+                    </a>
+                    {site.id !== project.id && (
+                      <Link
+                        href={`/projects/${site.id}`}
+                        className="text-sm text-muted-foreground underline underline-offset-4"
+                      >
+                        {site.title}
+                      </Link>
+                    )}
+                  </li>
+                )
+              )}
               <li>
-                <a href="https://vigilusmobility.com" className="font-medium underline underline-offset-4">vigilusmobility.com</a>
-                <span className="ml-3 text-sm text-muted-foreground">{currentLocale === "fr" ? "Redirection vers le site Mobility" : "Redirects to the Mobility website"}</span>
+                <a
+                  href="https://vigilusmobility.com"
+                  className="font-medium underline underline-offset-4"
+                >
+                  vigilusmobility.com
+                </a>
+                <span className="ml-3 text-sm text-muted-foreground">
+                  {currentLocale === "fr"
+                    ? "Redirection vers le site Mobility"
+                    : "Redirects to the Mobility website"}
+                </span>
               </li>
             </ul>
             <p className="text-sm text-muted-foreground">
@@ -226,138 +237,6 @@ export default function ProjectDetailPage({
                     </Tag>
                   ))}
               </div>
-            </PanelContent>
-          </Panel>
-          <Separator />
-        </>
-      )}
-
-      {/* Gallery Panel */}
-      {galleryImages.length > 0 && (
-        <>
-          <Panel>
-            <PanelHeader className="py-2">
-              <PanelTitle className="text-lg">
-                {translations.common.screenshots}
-              </PanelTitle>
-            </PanelHeader>
-            <PanelContent className="border-t border-dashed border-edge">
-              {/* Main image with navigation */}
-              <div className="group relative mb-4 overflow-hidden rounded-xl border border-edge bg-muted/30 shadow-lg transition-shadow hover:shadow-xl">
-                <button
-                  type="button"
-                  className="relative aspect-video w-full cursor-pointer overflow-hidden"
-                  onClick={() => setZoomImg(galleryImages[currentImageIndex])}
-                  aria-label="Open image in lightbox"
-                >
-                  <Image
-                    src={galleryImages[currentImageIndex]}
-                    alt={`Screenshot ${currentImageIndex + 1} of project ${projectTitle}`}
-                    fill
-                    style={{ objectFit: "cover" }}
-                    sizes="(max-width: 640px) 100vw, 100vw"
-                    className="transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/5" />
-                </button>
-
-                {/* Navigation arrows */}
-                {galleryImages.length > 1 && (
-                  <>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goToPreviousImage();
-                      }}
-                      className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-black/80 focus:ring-2 focus:ring-white/50 focus:outline-none"
-                      aria-label="Previous image"
-                    >
-                      <ChevronLeftIcon className="h-5 w-5" />
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        goToNextImage();
-                      }}
-                      className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white backdrop-blur-sm transition-all hover:scale-110 hover:bg-black/80 focus:ring-2 focus:ring-white/50 focus:outline-none"
-                      aria-label="Next image"
-                    >
-                      <ChevronRightIcon className="h-5 w-5" />
-                    </button>
-                  </>
-                )}
-
-                {/* Image counter */}
-                <div className="absolute right-3 bottom-3 rounded-md bg-black/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                  {currentImageIndex + 1} / {galleryImages.length}
-                </div>
-              </div>
-
-              {/* Thumbnails */}
-              {galleryImages.length > 1 && (
-                <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-                  {galleryImages.map((img, idx) => (
-                    <button
-                      key={img}
-                      onClick={() => setCurrentImageIndex(idx)}
-                      className={`group/thumb relative aspect-video overflow-hidden rounded-lg border-2 transition-all ${
-                        idx === currentImageIndex
-                          ? "scale-105 border-primary shadow-md"
-                          : "border-edge hover:scale-105 hover:border-muted-foreground/50"
-                      }`}
-                    >
-                      <Image
-                        src={img}
-                        alt={`Thumbnail ${idx + 1}`}
-                        fill
-                        style={{ objectFit: "cover" }}
-                        sizes="(max-width: 640px) 25vw, 16vw"
-                        className={`transition-all duration-300 ${
-                          idx === currentImageIndex
-                            ? "opacity-100"
-                            : "opacity-70 group-hover/thumb:opacity-100"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Lightbox zoom */}
-              {zoomImg && (
-                <div className="fixed inset-0 z-50 flex animate-in items-center justify-center bg-black/90 backdrop-blur-sm duration-200 fade-in">
-                  <button
-                    type="button"
-                    className="absolute inset-0 h-full w-full"
-                    onClick={() => setZoomImg(null)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Escape") {
-                        setZoomImg(null);
-                      }
-                    }}
-                    aria-label={translations.common.close}
-                  />
-                  <div className="relative w-full max-w-5xl p-4">
-                    <Image
-                      src={zoomImg}
-                      alt="Zoomed screenshot"
-                      width={1200}
-                      height={700}
-                      className="mx-auto max-h-[85vh] w-auto animate-in rounded-lg object-contain shadow-2xl duration-300 zoom-in-95"
-                    />
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setZoomImg(null);
-                      }}
-                      className="absolute top-6 right-6 rounded-full bg-white/90 p-2.5 text-black shadow-lg transition-all hover:scale-110 hover:bg-white focus:ring-2 focus:ring-white/50 focus:outline-none"
-                      aria-label={translations.common.close}
-                    >
-                      ✕
-                    </button>
-                  </div>
-                </div>
-              )}
             </PanelContent>
           </Panel>
           <Separator />
@@ -404,38 +283,55 @@ export default function ProjectDetailPage({
           </div>
 
           {project.id === "site-web-cooperative-police" && (
-            <Link href="/projects/cooperative-police-platform" className="mb-4 inline-block text-sm underline underline-offset-4">
-              {currentLocale === "fr" ? "Voir la plateforme de gestion COHAPOL" : "See the COHAPOL member management platform"}
+            <Link
+              href="/projects/cooperative-police-platform"
+              className="mb-4 inline-block text-sm underline underline-offset-4"
+            >
+              {currentLocale === "fr"
+                ? "Voir la plateforme de gestion COHAPOL"
+                : "See the COHAPOL member management platform"}
             </Link>
           )}
           {project.id === "cooperative-police-platform" && (
-            <Link href="/projects/site-web-cooperative-police" className="mb-4 inline-block text-sm underline underline-offset-4">
-              {currentLocale === "fr" ? "Voir le projet de site institutionnel COHAPOL" : "See the COHAPOL public website project"}
+            <Link
+              href="/projects/site-web-cooperative-police"
+              className="mb-4 inline-block text-sm underline underline-offset-4"
+            >
+              {currentLocale === "fr"
+                ? "Voir le projet de site institutionnel COHAPOL"
+                : "See the COHAPOL public website project"}
             </Link>
           )}
           {project.id === "jotali-app" && (
-            <Link href="/services/logiciel-metier-sur-mesure-dakar" className="mb-4 inline-block text-sm underline underline-offset-4">
-              {currentLocale === "fr" ? "Développement de logiciels métiers sur mesure à Dakar" : "Custom business software development in Dakar"}
+            <Link
+              href="/services/logiciel-metier-sur-mesure-dakar"
+              className="mb-4 inline-block text-sm underline underline-offset-4"
+            >
+              {currentLocale === "fr"
+                ? "Développement de logiciels métiers sur mesure à Dakar"
+                : "Custom business software development in Dakar"}
             </Link>
           )}
           {/* CTA */}
           <div className="flex flex-wrap justify-center gap-3 border-t border-dashed border-edge pt-6">
             {project.link !== "#" && (
-            <Link
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="portfolio-button group"
-            >
-              {translations.common.viewOnline}
-              <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+              <Link
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="portfolio-button group"
+              >
+                {translations.common.viewOnline}
+                <ExternalLinkIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
             )}
             <Link
               href="/contact"
               className="portfolio-button portfolio-button-secondary"
             >
-              {currentLocale === "fr" ? "Parlons d’un projet similaire" : "Discuss a similar project"}
+              {currentLocale === "fr"
+                ? "Parlons d’un projet similaire"
+                : "Discuss a similar project"}
             </Link>
           </div>
         </PanelContent>
