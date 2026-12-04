@@ -12,6 +12,7 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
+  appStores?: { ios?: string; android?: string };
   images?: string[]; // captures d'écran ou images supplémentaires
   status?: ProjectStatus; // project status
 };

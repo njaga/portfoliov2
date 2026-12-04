@@ -341,9 +341,21 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mbt-services-super-app",
-    title: "MBT Services - Super App",
+    title: "MBT Services : développement de la super-app de Momo Bamba",
     time: "2026",
-    link: "https://app.mbtservices.net",
+    link: "https://app.mbtservices.net/",
+    appStores: {
+      ios: "https://apps.apple.com/sn/app/mbt-services/id6829448456",
+      android: "https://play.google.com/store/apps/details?id=com.mbtservices.app",
+    },
+    logo: "/projects/mbt/cover.png",
+    images: [
+      "/projects/mbt/cover.png",
+      "/projects/mbt/iphone-1.webp",
+      "/projects/mbt/iphone-2.webp",
+      "/projects/mbt/iphone-3.webp",
+      "/projects/mbt/iphone-4.webp",
+    ],
     skills: [
       "Client Project",
       "Super App",
@@ -355,7 +367,7 @@ export const PROJECTS: Project[] = [
     ],
     status: "available",
     description:
-      "Projet client réalisé par Kamit. Super application multi-services intégrant VTC, taxi-moto, livraison express, opportunités d'emploi, restauration en ligne et boutiques e-commerce.",
+      "Chez Kamit, j’ai développé les systèmes qui font fonctionner MBT Services, la super-app portée par Momo Bamba au Sénégal : mobilité, livraison, restauration, commerce et emploi.",
   },
   {
     id: "site-vitrine-vigilus-mobility",

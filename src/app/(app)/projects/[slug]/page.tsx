@@ -5,6 +5,7 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
   ExternalLinkIcon,
+  SmartphoneIcon,
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import React from "react";
@@ -67,9 +68,10 @@ export default function ProjectDetailPage({
 
   const translations = mounted ? t : getTranslations(defaultLocale);
   const currentLocale = mounted ? locale : defaultLocale;
-  const projectTranslation = mounted
-    ? getTranslatedProject(slug, currentLocale)
-    : null;
+  const projectTranslation =
+    mounted || slug === "mbt-services-super-app"
+      ? getTranslatedProject(slug, currentLocale)
+      : null;
 
   const projectTitle = projectTranslation?.title || project.title;
   const projectDescription =
@@ -81,6 +83,11 @@ export default function ProjectDetailPage({
       : null;
   const nextTranslation =
     next && mounted ? getTranslatedProject(next.id, currentLocale) : null;
+
+  const storeLinks = [
+    { href: project.appStores?.ios, label: "App Store (iOS)" },
+    { href: project.appStores?.android, label: "Google Play (Android)" },
+  ].filter(({ href }) => Boolean(href));
 
   const projectSectors = sectors.filter(({ projects }) => projects.includes(slug));
   const previousTitle = previousTranslation?.title || previous?.title || "";
@@ -106,6 +113,34 @@ export default function ProjectDetailPage({
           {project.status === "coming-soon" &&
             ` · ${translations.common.comingSoon}`}
         </p>
+        {project.id === "mbt-services-super-app" && (
+          <p>
+            {currentLocale === "fr"
+              ? "Systèmes métier, backend, infrastructure et site web développés par Ndiaga Ndiaye chez Kamit."
+              : "Business workflows, backend, infrastructure and website built by Ndiaga Ndiaye at Kamit."}
+          </p>
+        )}
+        {storeLinks.length > 0 && (
+          <nav
+            aria-label={
+              currentLocale === "fr" ? "Télécharger l’application" : "Download the app"
+            }
+            className="mt-4 flex flex-wrap gap-2"
+          >
+            {storeLinks.map(({ href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="portfolio-button portfolio-button-secondary"
+              >
+                <SmartphoneIcon size={16} aria-hidden="true" />
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
       </header>
 
       <ProjectGallery
@@ -114,6 +149,15 @@ export default function ProjectDetailPage({
         title={projectTitle}
         locale={currentLocale}
       />
+
+      {project.appStores?.ios && (
+        <p className="px-2 text-xs text-muted-foreground">
+          {currentLocale === "fr" ? "Visuels officiels de MBT Services · " : "Official MBT Services visuals · "}
+          <a href={project.appStores.ios} className="underline underline-offset-4">
+            App Store
+          </a>
+        </p>
+      )}
 
       {/* Description Panel */}
       {projectDescription && (
