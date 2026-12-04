@@ -28,7 +28,9 @@ export function ProjectIllustration({
   const Icon = /kumba|media|news/.test(kind)
     ? NewspaperIcon
     : /commerce|teranga|sensouq|delices|shop/.test(kind)
-      ? ShoppingBagIcon
+      ? /delices/.test(kind)
+        ? ListChecksIcon
+        : ShoppingBagIcon
       : /fleet|mobility|ride|yoonu/.test(kind)
         ? TruckIcon
         : /vigilus|paxton|secur|safe|prevention/.test(kind)
@@ -51,18 +53,25 @@ export function ProjectIllustration({
                           ? WorkflowIcon
                           : Layers3Icon;
 
+  const layout = /mobile|jotali|app|yoonu/.test(kind)
+    ? "phone"
+    : /teranga|commerce|shop|sensouq|delices/.test(kind)
+      ? "catalog"
+      : /website|web-development|site|design|branding/.test(kind)
+        ? "website"
+        : "dashboard";
+
   return (
-    <div className="showcase-illustration" aria-hidden="true">
+    <div
+      className="showcase-illustration"
+      data-layout={layout}
+      aria-hidden="true"
+    >
       <div className="showcase-diagram">
-        <div className="showcase-diagram-side">
-          <span />
-          <span />
-          <span />
-        </div>
         <div className="showcase-diagram-mark">
-          <Icon strokeWidth={1.25} />
+          <Icon strokeWidth={1.35} />
         </div>
-        <div className="showcase-diagram-side">
+        <div className="showcase-diagram-pattern">
           <span />
           <span />
           <span />
