@@ -1,40 +1,42 @@
 ---
 title: "Tu me le rappelles ?"
-subtitle: "J’avais déjà un agenda, des listes de tâches et plusieurs boîtes mail. Il me manquait quelqu’un pour m’aider à faire le lien."
+subtitle: "E-mails, agenda, devis, projets GitHub : ce que fait déjà mon assistant Telegram, et ce que je veux construire ensuite."
 seoTitle: "Jëwriñ : pourquoi j’ai développé mon assistant IA sur Telegram"
-description: "Comment j’ai créé Jëwriñ, mon assistant personnel sur Telegram, pour relier mes e-mails, mon agenda, mes documents et mes projets GitHub."
+description: "Fonctionnalités de Jëwriñ, mon assistant IA sur Telegram : briefing, e-mails, rappels, Google Meet, documents, devis, factures et GitHub."
 image: /blog/jewrin-telegram.webp
 category: Journal
 createdAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-Il y a des jours où je sais très bien ce que j’ai à faire. C’est retrouver où je l’ai noté qui prend du temps.
+J’ai développé **Jëwriñ**, un assistant personnel que j’utilise depuis Telegram. Je lui parle en langage courant. Il peut rechercher une information, créer un rappel ou préparer un document à partir de mes comptes connectés. Je n’ai pas besoin de lui indiquer quel écran ouvrir ou quelle commande taper.
 
-Une échéance est dans un mail. Le document est dans un autre fil. Une correction que je croyais encore à faire est déjà sur GitHub. À la fin, je passe une partie de la matinée à reconstituer ma propre journée.
+## Ce que Jëwriñ fait déjà
 
-C’est de là qu’est parti Jëwriñ, mon assistant personnel sur Telegram.
+- **Briefing du matin.** Il réunit mes rendez-vous, les e-mails à regarder et les tâches en cours. Je peux aussi lui demander un état des lieux en cours de journée.
+- **Tâches, rappels et notes.** Il enregistre et classe mes tâches par projet, les met à jour et me rappelle une échéance ou une relance sur Telegram. Je peux retrouver une note ou demander ce qui reste à faire.
+- **Agenda et Google Meet.** Il consulte mon agenda, vérifie un créneau, crée un rendez-vous et récupère son lien Meet. Si le créneau est pris, il me propose des horaires libres. Pour déplacer ou annuler un rendez-vous existant, je valide le changement.
+- **E-mails et suivi client.** Il consulte mes comptes Gmail et mes boîtes professionnelles connectées en IMAP, résume un fil et prépare une réponse, avec une pièce jointe si nécessaire. Il peut expliquer pourquoi un message paraît douteux. Quand il faut envoyer une réponse depuis un compte configuré, je la relis et je valide.
+- **Documents, devis et factures.** Je peux lui transmettre un PDF contenant du texte, un fichier Word ou un fichier texte. Il en extrait les montants, les échéances ou les points à clarifier. Il peut aussi suivre une demande de devis et préparer un devis ou une facture en PDF, en FCFA.
+- **Projets et GitHub.** Il conserve le contexte que je lui donne sur un projet : décisions, notes et dépôt associé. Je peux lui demander les derniers changements, les tickets ouverts ou l’état des vérifications. Si je lui pose une question sur une fonctionnalité, il peut consulter les fichiers auxquels je lui ai donné accès. La connexion GitHub est en lecture seule.
+- **Tableau de bord.** En dehors de Telegram, je peux retrouver mes tâches, mes projets et mes documents, relire les messages préparés et vérifier les actions qui attendent mon accord.
 
-## Pourquoi Telegram ?
+## Trois demandes que je peux lui faire
 
-J’avais déjà un tableau de bord. Je pouvais y mettre mes tâches, mes rendez-vous et à peu près tout ce que j’étais capable d’ajouter au menu.
+> « Fais-moi le point sur mes rendez-vous et les mails qui demandent une réponse aujourd’hui. »
 
-Mais quand je suis occupé, je ne vais pas forcément ouvrir un tableau de bord pour y noter « relancer ce client jeudi ». Je peux en revanche envoyer cette phrase sur Telegram. Ça me prend le même effort que d’écrire à quelqu’un.
+> « Résume le PDF du client, note la date limite et rappelle-moi de préparer le devis jeudi à 9 h. »
 
-Aujourd’hui, c’est aussi là que Jëwriñ me fait le point le matin. Je peux lui demander de retrouver un échange, de lire un document, de créer un rendez-vous ou de me dire ce qui a changé sur un projet GitHub. Je n’ai pas besoin de me rappeler par quel menu commencer.
+> « Regarde les changements sur ce dépôt GitHub depuis la dernière fois et dis-moi ce qui reste à vérifier. »
 
-## Le lien Meet, par exemple
+Ce que j’ai construit derrière la conversation, c’est le lien entre la demande et le bon outil. Pour un rendez-vous, par exemple, Jëwriñ doit interroger le bon agenda, vérifier le créneau, puis récupérer le lien Meet après la création. Si l’étape échoue, il doit le dire. Un message qui annonce « c’est fait » n’a de valeur que si l’action a réellement abouti.
 
-J’ai eu un cas assez simple en apparence : créer une réunion avec un lien Meet. Au début, j’avais bien un rendez-vous, mais pas le lien que j’avais demandé. Pour moi, la tâche n’était donc qu’à moitié faite.
+## Ce que je veux construire ensuite
 
-Ce petit écart résume une bonne partie du travail derrière Jëwriñ. Une réponse peut être très bien écrite et quand même ne pas répondre à la demande. Le rendez-vous doit exister dans l’agenda, le lien doit être là, et si une étape échoue, je dois le savoir.
+**Un suivi client plus continu.** Après un rendez-vous, j’aimerais retrouver au même endroit les décisions, le devis, les échanges et la prochaine relance. Jëwriñ pourrait m’alerter si un dossier reste sans suite et me proposer une réponse, sans contacter le client à ma place.
 
-Même chose pour un devis. Jëwriñ peut lire les éléments que je lui donne et produire le PDF. Si je lui demande de préparer le mail qui va avec, je veux pouvoir le relire avant qu’il parte. Selon la tâche, je ne lui délègue pas la même chose.
+**Un point projet qui rapproche la technique et le reste.** Un correctif peut être intégré sur GitHub sans que le client en ait été informé ou que la mise en ligne soit confirmée. Je veux faire remonter ces écarts dans le même point d’avancement, avec ce qui est confirmé et ce qui reste à vérifier.
 
-## Est-ce que ça me simplifie la journée ?
+**Des rappels qui aident à choisir la suite.** Au lieu de me réciter toute ma liste, je veux qu’il m’aide à voir ce qui mérite mon attention maintenant, en tenant compte des délais, des rendez-vous et des tâches en attente.
 
-C’est le test que je préfère. Un rappel qui arrive au bon moment m’est plus utile qu’une fonction que je trouve impressionnante et que je n’ouvre jamais.
-
-Il y a encore des demandes où je dois préciser ce que je veux. Et il m’arrive de modifier une fonction après m’en être servi deux fois, parce que le parcours qui me semblait évident en le développant ne l’était pas du tout en l’utilisant.
-
-Ça change ma façon de construire le projet. Au lieu de me demander ce que je pourrais encore ajouter à Jëwriñ, je regarde ce que j’ai continué à faire à la main cette semaine. En général, j’y trouve déjà assez de travail.
+Aujourd’hui, Jëwriñ m’aide déjà à retrouver l’information et à faire avancer des tâches concrètes. La suite, c’est de l’aider à suivre un dossier du début à la fin, tout en me laissant décider des actions qui engagent mes clients, mes comptes ou mes projets.

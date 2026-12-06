@@ -1,40 +1,42 @@
 ---
 title: "Can you remind me?"
-subtitle: "I already had a calendar, task lists and several inboxes. I needed something to help me connect them."
+subtitle: "Email, calendar, quotes and GitHub projects: what my Telegram assistant can already do and what I want to build next."
 seoTitle: "Jëwriñ: why I built my own AI assistant on Telegram"
-description: "How I built Jëwriñ, my personal Telegram assistant, to connect my inboxes, calendar, documents and GitHub projects."
+description: "What Jëwriñ, my Telegram AI assistant, can do: briefings, email, reminders, Google Meet, documents, quotes, invoices and GitHub."
 image: /blog/jewrin-telegram.webp
 category: Journal
 createdAt: 2026-12-06
 updatedAt: 2026-12-06
 ---
 
-Some days, I know exactly what I need to do. Finding where I wrote it down is the part that takes time.
+I built **Jëwriñ**, a personal assistant I use from Telegram. I can ask it in plain language to find information, set a reminder or prepare a document using my connected accounts. I don't have to tell it which screen to open or which command to type.
 
-A deadline is in one email. The document is in another thread. A fix I thought was still on my list is already on GitHub. And there I am, spending part of my morning piecing together my own day.
+## What Jëwriñ can already do
 
-That's where Jëwriñ, my personal Telegram assistant, started.
+- **Morning briefing.** It brings together my calendar, emails worth checking and open tasks. I can also ask for an update later in the day.
+- **Tasks, reminders and notes.** It records and organises tasks by project, updates them and reminds me about deadlines or follow-ups on Telegram. I can look up a note or ask what is still outstanding.
+- **Calendar and Google Meet.** It checks my calendar and availability, creates appointments and retrieves the Meet link. If a slot is taken, it suggests alternatives. I approve changes to existing appointments before they are moved or cancelled.
+- **Email and client follow-up.** It reads my connected Gmail and professional IMAP accounts, summarises threads and prepares replies, with attachments when needed. It can explain why a message looks suspicious. I review and approve any reply sent from a configured account.
+- **Documents, quotes and invoices.** I can send it a text-based PDF, a Word document or a text file. It pulls out amounts, deadlines and questions to clarify. It can also track quote requests and prepare PDF quotes or invoices in West African CFA francs.
+- **Projects and GitHub.** It keeps the project context I give it, including decisions, notes and linked repositories. I can ask about recent changes, open issues or the status of checks. If I ask how something works, it can inspect files it has permission to read. GitHub access is read-only.
+- **Dashboard.** Outside Telegram, I can look up tasks, projects and documents, review prepared emails and see which actions are waiting for my approval.
 
-## Why Telegram?
+## Three things I can ask it
 
-I already had a dashboard. It could hold my tasks, my appointments and just about anything else I could think to add to the menu.
+> “Show me today's appointments and the emails that need an answer.”
 
-But when I'm busy, I won't necessarily open a dashboard just to write “follow up with this client on Thursday.” I can send that exact sentence on Telegram. It takes about as much effort as texting someone.
+> “Summarise the client's PDF, note the deadline and remind me to prepare the quote on Thursday at 9 a.m.”
 
-That's also where Jëwriñ gives me my morning rundown. I can ask it to find an email thread, read a document, schedule a meeting or tell me what changed in a GitHub project. I don't have to remember which menu to start with.
+> “Check what changed in this GitHub repository since last time and tell me what still needs checking.”
 
-## The Meet link, for example
+What I built behind the conversation is the connection between the request and the right tool. To schedule a meeting, for example, Jëwriñ has to check the right calendar, verify the time slot and retrieve the Meet link after creating the event. If a step fails, it needs to say so. “Done” is only useful if the action actually happened.
 
-One task seemed straightforward enough: create a meeting with a Meet link. At first, I got an event but not the link I'd asked for. As far as I was concerned, the job was only half done.
+## What I want to build next
 
-That small gap accounts for a lot of the work behind Jëwriñ. An answer can read perfectly well and still miss the request. The event needs to be on the calendar, the link needs to be there, and if something fails along the way, I need to know.
+**Client work that stays connected.** After a meeting, I'd like to find the decisions, quote, correspondence and next follow-up in one place. Jëwriñ could flag work that has stalled and propose a reply without contacting the client for me.
 
-The same goes for a quote. Jëwriñ can read what I give it and produce the PDF. If I ask it to prepare the email that goes with it, I want to read it before it goes out. What I hand over depends on the task.
+**A project update that puts the technical and business sides together.** A fix can be merged on GitHub before the client has heard about it or the deployment has been confirmed. I want those gaps to show up in one project update, alongside what's confirmed and what still needs checking.
 
-## Does it make my day easier?
+**Reminders that help me decide what to do next.** Rather than reading back my entire list, I'd like it to help me decide what needs my attention now, taking deadlines, meetings and open tasks into account.
 
-That's the test I care about. A reminder that arrives at the right time is more useful to me than an impressive feature I never open.
-
-Some requests still need a bit of clarification. And sometimes I'll change a feature after using it twice, because the flow that seemed obvious while I was building it turned out to be anything but.
-
-It's changing how I build the project. Instead of asking what else I could add to Jëwriñ, I look at what I still did by hand this week. That usually gives me plenty to work on.
+Jëwriñ already helps me find information and get work done. Next, I want it to help me follow a piece of work from start to finish while leaving me in charge of actions that affect my clients, accounts or projects.
