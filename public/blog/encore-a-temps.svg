@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Encore à temps · There's still time</title>
+<desc id="desc">À la tombée du jour, une personne découvre une offre encore ouverte sur son téléphone. Un calendrier rappelle la date limite.</desc>
+<rect width="1200" height="720" fill="#fffaf0"/>
+<ellipse cx="603" cy="616" rx="477" ry="40" fill="#e9ddc8" opacity=".65"/>
+<g stroke="#252b37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The last light through the window -->
+  <rect x="154" y="112" width="315" height="328" rx="22" fill="#dceae4"/>
+  <path d="M176 112h271a22 22 0 0 1 22 22v210H154V134a22 22 0 0 1 22-22Z" fill="#efc7ad" stroke="none"/>
+  <circle cx="322" cy="240" r="57" fill="#f8d282" stroke="none"/>
+  <path d="M157 333h42v-44h62v18h40v35h26v-76h41v34h29v-17h69v123H157Z" fill="#90a9a8" stroke-width="5"/>
+  <path d="M160 370h52v-24h31v54h62v-35h39v22h68v-39h54v68a20 20 0 0 1-20 20H178a18 18 0 0 1-18-18Z" fill="#63847f" stroke-width="5"/>
+  <path d="M309 113v324m-153-149h311" fill="none" stroke="#fff7e7" stroke-width="8"/>
+  <rect x="154" y="112" width="315" height="328" rx="22" fill="none"/>
+  <path d="M137 440h351" stroke-width="9"/>
+  <!-- The desk -->
+  <path d="M110 585h980" fill="none" stroke-width="8"/>
+  <path d="M117 609h966" fill="none" stroke="#c2aa8c" stroke-width="4"/>
+  <!-- Reader, looking towards the phone -->
+  <path d="M532 584c0-89 33-151 110-174l65-12c73-9 115 43 132 102l13 84Z" fill="#7ab3a4" stroke-width="9"/>
+  <path d="M627 457c-26 27-37 65-46 105m166-94 41 92" fill="none" stroke="#548d82" stroke-width="6"/>
+  <path d="m638 388-9 39c14 22 50 30 76 9l8-46Z" fill="#ba7657"/>
+  <path d="M596 279c9-50 46-74 93-66 45 8 74 43 72 91l-2 26 19 23c3 4 1 10-6 11l-19 4c-5 33-25 56-59 60-50 5-94-39-102-91-3-20-1-42 4-58Z" fill="#c78660" stroke-width="8"/>
+  <path d="M590 339c-17-12-28-39-19-60-9-16-4-39 14-50-1-21 23-36 42-31 15-17 45-22 61-10 23-11 46-1 55 18 28 9 36 39 19 59-19-1-46-9-62-27-23 13-45 14-67 9-4 36-12 70-25 92Z" fill="#352a30" stroke-width="8"/>
+  <path d="M604 324c-22-14-34 14-23 33 6 10 18 14 29 10" fill="#c78660" stroke-width="6"/>
+  <path d="M595 340q10-6 15 6" fill="none" stroke="#915a47" stroke-width="4"/>
+  <path d="M715 308q14-5 23 5m-14 48q10 5 21 2" fill="none" stroke-width="5"/>
+  <path d="M729 325l-1 5" fill="none" stroke-width="7"/>
+  <path d="M653 396q18 12 35 11" fill="none" stroke="#a4624b" stroke-width="4"/>
+  <path d="M711 475c23 24 50 45 82 51l57-29 23 40-64 38c-34 13-78-1-115-28" fill="#7ab3a4" stroke-width="8"/>
+  <path d="M841 501c16-19 34-27 48-24 13 3 18 20 10 30l-34 28-25-7Z" fill="#c78660"/>
+  <!-- Reading an open listing -->
+  <g transform="rotate(10 877 431)">
+    <rect x="826" y="349" width="99" height="166" rx="17" fill="#354651" stroke-width="6"/>
+    <rect x="835" y="361" width="81" height="140" rx="11" fill="#fbf6eb" stroke="none"/>
+    <path d="M850 385h49m-49 14h33m-33 13h45" fill="none" stroke="#738e93" stroke-width="4"/>
+    <rect x="847" y="432" width="58" height="32" rx="9" fill="#b3d9cb" stroke-width="3"/>
+    <path d="m867 447 6 6 12-12" fill="none" stroke-width="4"/>
+    <path d="M868 487h17" stroke-width="4"/>
+  </g>
+  <path d="M875 512c9-16 19-27 28-21 8 5 4 15-3 23l-14 12" fill="#c78660" stroke-width="5"/>
+  <!-- A deadline, still ahead -->
+  <g transform="rotate(8 940 196)">
+    <rect x="865" y="101" width="165" height="144" rx="18" fill="#e7d8bf" stroke="none" transform="translate(8 9)"/>
+    <rect x="865" y="101" width="165" height="144" rx="18" fill="#fffdf5"/>
+    <path d="M866 137v-18a18 18 0 0 1 18-18h127a18 18 0 0 1 18 18v18Z" fill="#eda08a" stroke="none"/>
+    <path d="M866 138h163m-128-31V87m91 20V87" fill="none" stroke-width="6"/>
+    <path d="M895 165h11m34 0h11m34 0h11m-101 31h11m34 0h11" fill="none" stroke="#aaa79b" stroke-width="6"/>
+    <circle cx="990" cy="196" r="14" fill="#f8d282" stroke-width="4"/>
+  </g>
+  <path d="m969 317 9-19 8 19 20 8-20 8-8 20-9-20-20-8Z" fill="#f8d282" stroke-width="4"/>
+  <path d="M952 356l15 12m-9-28 21 5" fill="none" stroke="#d38e69" stroke-width="4"/>
+  <!-- Unfinished work on the desk -->
+  <g transform="rotate(-7 340 546)">
+    <path d="M245 509h169l39 55H276Z" fill="#91aab6"/>
+    <path d="M258 519h146l26 34H282Z" fill="#dae8eb" stroke-width="4"/>
+    <path d="M276 564h177l-20 19H253Z" fill="#bfcfd2" stroke-width="5"/>
+    <path d="M309 534h78" stroke="#839da3" stroke-width="4"/>
+  </g>
+</g>
+</svg>
