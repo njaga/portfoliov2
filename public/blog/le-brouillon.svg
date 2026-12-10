@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<title id="title">Le brouillon · The draft</title>
+<desc id="desc">Sur un bureau, un téléphone affiche un message inachevé. À côté, une bulle à trois points reste suspendue.</desc>
+<rect width="1200" height="720" fill="#fffaf0"/>
+<path d="M139 564c101-68 235-57 355-37 155 26 325-23 473-12 73 5 114 28 114 61 0 51-140 87-469 87-275 0-510-30-510-72 0-10 13-19 37-27Z" fill="#e9ddc8" opacity=".55"/>
+<g stroke="#252b37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M109 598h982" fill="none"/>
+  <g transform="rotate(-11 285 462)">
+    <path d="M176 357h196l38 38v156a17 17 0 0 1-17 17H176a17 17 0 0 1-17-17V374a17 17 0 0 1 17-17Z" fill="#f7d584"/>
+    <path d="M372 357v38h38" fill="#fff0bf"/>
+    <path d="M194 422h153m-153 28h165m-165 28h112m-112 29h128" fill="none" stroke="#9f7749" stroke-width="5"/>
+    <path d="m198 469 118 16m-128 0 125-17" fill="none" stroke="#bd6958" stroke-width="5"/>
+  </g>
+  <g transform="rotate(-8 593 353)">
+    <rect x="465" y="105" width="286" height="516" rx="44" fill="#e0ccac" stroke="none"/>
+    <rect x="450" y="89" width="286" height="516" rx="44" fill="#30404a" stroke-width="9"/>
+    <rect x="465" y="105" width="256" height="484" rx="32" fill="#f6f3e9" stroke="none"/>
+    <path d="M465 154v-17a32 32 0 0 1 32-32h192a32 32 0 0 1 32 32v17Z" fill="#a7cabe" stroke="none"/>
+    <path d="M570 124h46" fill="none" stroke-width="6"/>
+    <path d="M467 155h251" fill="none" stroke-width="5"/>
+    <path d="m494 137-8-7 8-7" fill="none" stroke-width="4"/>
+    <path d="M503 195h89a14 14 0 0 1 14 14v17a14 14 0 0 1-14 14h-72l-16 9v-9a14 14 0 0 1-15-14v-17a14 14 0 0 1 14-14Z" fill="#fff" stroke-width="4"/>
+    <path d="M510 216h73" fill="none" stroke="#9ba7a7" stroke-width="5"/>
+    <path d="M582 270h100a14 14 0 0 1 14 14v15l-2 14-12-6H582a14 14 0 0 1-14-14v-9a14 14 0 0 1 14-14Z" fill="#c1ddd1" stroke-width="4"/>
+    <path d="M591 288h82" fill="none" stroke="#648f85" stroke-width="5"/>
+    <rect x="482" y="350" width="222" height="124" rx="19" fill="#fff" stroke-width="5"/>
+    <path d="M503 380h135m-135 23h116m-116 23h72" fill="none" stroke="#526975" stroke-width="6"/>
+    <path d="M588 418v18" fill="none" stroke="#cc705e" stroke-width="4"/>
+    <path d="M495 495h196m-196 17h196m-196 17h196m-196 17h196" fill="none" stroke="#dedacf" stroke-width="6" stroke-dasharray="12 10"/>
+    <path d="M567 568h51" fill="none" stroke-width="6"/>
+    <circle cx="678" cy="451" r="15" fill="#f4d480" stroke-width="3"/>
+    <path d="m671 451 14-6-5 12-3-5Z" fill="none" stroke-width="2"/>
+  </g>
+  <path d="M853 146h133c24 0 44 19 44 43s-20 43-44 43h-95l-28 24v-24h-10a43 43 0 0 1 0-86Z" transform="translate(10 10)" fill="#e9ddc8" stroke="none"/>
+  <path d="M853 146h133c24 0 44 19 44 43s-20 43-44 43h-95l-28 24v-24h-10a43 43 0 0 1 0-86Z" fill="#abd9cd"/>
+  <g fill="#252b37" stroke="none"><circle cx="886" cy="190" r="8"/><circle cx="919" cy="190" r="8"/><circle cx="952" cy="190" r="8"/></g>
+  <path d="M815 310c37 18 71 23 105 10 29-11 41-40 34-64" fill="none" stroke="#b49e83" stroke-width="4" stroke-dasharray="5 12"/>
+  <g transform="rotate(10 921 523)">
+    <path d="m824 525 213-43-105 104-24-63-84 2Z" fill="#f2a38e"/>
+    <path d="m908 523 129-41-109 64-13 28-7-51Z" fill="#ffd3be" stroke-width="5"/>
+  </g>
+  <path d="M236 200l9-21 8 21 22 8-22 8-8 22-9-22-21-8Z" fill="#f6ce76" stroke-width="5"/>
+  <path d="M981 377v28m-14-14h28m-654-91 18 13m-1-30 14 16" fill="none" stroke="#cc705e" stroke-width="6"/>
+</g>
+</svg>
