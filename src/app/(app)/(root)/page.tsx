@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import { ArrowUpRightIcon, GitBranchIcon } from "lucide-react";
 import Image from "next/image";
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
@@ -9,12 +10,6 @@ import { Certifications } from "@/features/profile/components/certifications";
 import { Experiences } from "@/features/profile/components/experiences";
 import { FeaturedWork } from "@/features/profile/components/featured-work";
 import { Overview } from "@/features/profile/components/overview";
-import {
-  Panel,
-  PanelContent,
-  PanelHeader,
-  PanelTitle,
-} from "@/features/profile/components/panel";
 import { ProfileHeader } from "@/features/profile/components/profile-header";
 import { Services } from "@/features/profile/components/services";
 import { SocialLinks } from "@/features/profile/components/social-links";
@@ -74,17 +69,37 @@ function GitHubWrapped({ locale }: { locale: Locale }) {
   const isFrench = locale === "fr";
 
   return (
-    <Panel id="github-wrapped-2026" aria-labelledby="github-wrapped-title">
-      <PanelHeader>
-        <PanelTitle id="github-wrapped-title" className="text-2xl">
-          GitHub Wrapped 2026
-        </PanelTitle>
-      </PanelHeader>
-      <PanelContent>
-        <a
-          href="https://git-wrapped.com/2026/njaga"
-          className="group block w-full max-w-[600px] rounded-xl outline-offset-4 focus-visible:outline-2"
-        >
+    <section
+      id="github-wrapped-2026"
+      aria-labelledby="github-wrapped-title"
+      className="my-5 scroll-mt-24 sm:my-8"
+    >
+      <a
+        href="https://git-wrapped.com/2026/njaga"
+        className="portfolio-surface group grid min-w-0 items-center gap-5 transition-colors hover:border-foreground/45 motion-reduce:transition-none md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-7"
+      >
+        <div className="min-w-0 px-1 sm:px-2 lg:px-4">
+          <p className="portfolio-eyebrow !gap-2">
+            <GitBranchIcon size={15} aria-hidden="true" />
+            GitHub Wrapped 2026
+          </p>
+          <h2
+            id="github-wrapped-title"
+            className="mt-3 text-[clamp(1.6rem,3.6vw,2.6rem)] leading-[1.08] font-semibold tracking-[-0.045em] text-balance"
+          >
+            {isFrench ? "Mon année en code" : "My year in code"}
+          </h2>
+          <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-muted-foreground">
+            {isFrench
+              ? "Mes contributions, les langages que j’ai le plus utilisés et les moments forts de mon année sur GitHub."
+              : "My contributions, most-used languages, and highlights from a year on GitHub."}
+          </p>
+          <span className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-background px-3.5 text-sm font-medium group-hover:bg-muted sm:mt-5">
+            {isFrench ? "Voir le bilan complet" : "See the full recap"}
+            <ArrowUpRightIcon size={16} aria-hidden="true" />
+          </span>
+        </div>
+        <div className="min-w-0 rounded-xl border border-edge bg-muted/35 p-1.5 sm:p-2">
           <Image
             src="https://git-wrapped.com/api/github/wrapped-card?username=njaga&theme=0"
             alt={
@@ -96,15 +111,11 @@ function GitHubWrapped({ locale }: { locale: Locale }) {
             height={630}
             unoptimized
             referrerPolicy="no-referrer"
-            className="aspect-[40/21] h-auto w-full rounded-xl border border-edge bg-muted"
+            className="block h-auto w-full rounded-lg bg-muted"
           />
-          <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium group-hover:underline">
-            {isFrench ? "Voir mon année sur GitHub" : "Explore my year on GitHub"}
-            <span aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </PanelContent>
-    </Panel>
+        </div>
+      </a>
+    </section>
   );
 }
 
