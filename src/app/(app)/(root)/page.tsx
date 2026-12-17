@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import Image from "next/image";
 import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 
 import { USER } from "@/data/user";
@@ -8,6 +9,12 @@ import { Certifications } from "@/features/profile/components/certifications";
 import { Experiences } from "@/features/profile/components/experiences";
 import { FeaturedWork } from "@/features/profile/components/featured-work";
 import { Overview } from "@/features/profile/components/overview";
+import {
+  Panel,
+  PanelContent,
+  PanelHeader,
+  PanelTitle,
+} from "@/features/profile/components/panel";
 import { ProfileHeader } from "@/features/profile/components/profile-header";
 import { Services } from "@/features/profile/components/services";
 import { SocialLinks } from "@/features/profile/components/social-links";
@@ -44,6 +51,9 @@ export default async function Page() {
         <TeckStack />
         <Separator />
 
+        <GitHubWrapped locale={locale} />
+        <Separator />
+
         <Experiences />
         <Separator />
 
@@ -57,6 +67,44 @@ export default async function Page() {
         <Separator />
       </div>
     </>
+  );
+}
+
+function GitHubWrapped({ locale }: { locale: Locale }) {
+  const isFrench = locale === "fr";
+
+  return (
+    <Panel id="github-wrapped-2026" aria-labelledby="github-wrapped-title">
+      <PanelHeader>
+        <PanelTitle id="github-wrapped-title" className="text-2xl">
+          GitHub Wrapped 2026
+        </PanelTitle>
+      </PanelHeader>
+      <PanelContent>
+        <a
+          href="https://git-wrapped.com/2026/njaga"
+          className="group block w-full max-w-[600px] rounded-xl outline-offset-4 focus-visible:outline-2"
+        >
+          <Image
+            src="https://git-wrapped.com/api/github/wrapped-card?username=njaga&theme=0"
+            alt={
+              isFrench
+                ? "Carte GitHub Wrapped 2026 de @njaga"
+                : "@njaga’s GitHub Wrapped 2026 card"
+            }
+            width={1200}
+            height={630}
+            unoptimized
+            referrerPolicy="no-referrer"
+            className="aspect-[40/21] h-auto w-full rounded-xl border border-edge bg-muted"
+          />
+          <span className="mt-3 inline-flex items-center gap-2 text-sm font-medium group-hover:underline">
+            {isFrench ? "Voir mon année sur GitHub" : "Explore my year on GitHub"}
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </PanelContent>
+    </Panel>
   );
 }
 
