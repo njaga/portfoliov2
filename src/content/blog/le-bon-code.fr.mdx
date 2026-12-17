@@ -1,0 +1,31 @@
+---
+title: "Le bon code"
+subtitle: "Un carnet pour retrouver ses alias et QR codes PI-SPI sans créer de compte."
+seoTitle: "Le bon code : pourquoi j’ai créé Pi Links"
+description: "Pi Links réunit vos alias PI-SPI et vos QR codes dans un carnet local, sans compte, avec verrouillage et sauvegarde chiffrée."
+category: Journal
+illustration: /blog/le-bon-code.webp
+image: /blog/le-bon-code-og.jpg
+createdAt: 2026-12-17
+updatedAt: 2026-12-17
+---
+
+Mais comment vous gérez tous vos alias et QR codes PI-SPI ?
+
+Il y a le QR qu’on a gardé dans la galerie, l’alias qu’on s’est envoyé sur WhatsApp et celui qu’on a noté quelque part sans écrire à qui il appartenait. Sur le moment, on se dit qu’on saura les retrouver. C’est au prochain paiement qu’on voit si le système tient.
+
+C’est pour ça que j’ai créé **Pi Links**. Je voulais un endroit où ranger ces codes, leur donner un nom et les retrouver sans rouvrir trois applications. On peut enregistrer un alias et le copier en un clic, scanner un QR ou l’importer depuis sa galerie, puis mettre les codes qu’on utilise souvent en favoris. Le carnet s’installe sur le téléphone comme une application, sans inscription.
+
+## Ce qui reste sur le téléphone
+
+Je ne voulais pas qu’il faille m’envoyer un QR pour que mon application puisse le lire. Le scan se fait donc sur l’appareil, et les alias et les QR restent dans le navigateur. On peut verrouiller l’accès au carnet avec un code secret. Si on change de téléphone, on peut transférer ses données avec une sauvegarde chiffrée. Il faut penser à l’exporter avant d’effacer l’ancien appareil : je n’en garde pas de copie.
+
+Pi Links s’arrête là où le paiement commence. Il aide à retrouver un code ; c’est toujours dans son application de paiement qu’on vérifie le bénéficiaire et qu’on valide le transfert.
+
+## Ce que j’ai utilisé
+
+J’ai construit le carnet avec **Next.js, React et TypeScript**. **IndexedDB** conserve les données sur l’appareil et **jsQR** lit les codes sans les envoyer à un serveur. Pour l’interface, j’ai utilisé **Tailwind CSS** et **GSAP** pour les transitions. Le code source est [disponible sur GitHub](https://github.com/njaga/pi-links) sous licence MIT.
+
+J’aime bien l’idée qu’un projet puisse se résumer à un geste qu’on n’a plus à faire. Ici, c’est faire défiler sa galerie en se demandant : « C’était lequel, déjà ? »
+
+[Ouvrir Pi Links](https://pi-links.ndiagandiaye.com/)
