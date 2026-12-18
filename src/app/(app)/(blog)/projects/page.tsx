@@ -25,6 +25,9 @@ const platforms = new Set([
   "kamit-core",
   "kamit-prevention",
   "kumba-media",
+  "kumba-annuaire",
+  "kumba-jobs",
+  "kumba-marches",
   "kumba-intelligence",
   "teranga-deals",
   "sensouq",
@@ -39,6 +42,7 @@ const platforms = new Set([
 ]);
 
 const apps = new Set([
+  "pi-carnet",
   "mtech-erp",
   "jotali-app",
   "cooperative-police-platform",
@@ -120,8 +124,8 @@ export default function Page() {
         <h1>{fr ? "Réalisations" : "Projects"}</h1>
         <p>
           {fr
-            ? "Interfaces, sites web et logiciels métiers conçus pour mes clients ou développés avec Kamit."
-            : "Interfaces, websites and business software built for clients or developed with Kamit."}
+            ? "Interfaces, sites web et logiciels développés pour mes clients, avec Kamit ou à titre personnel."
+            : "Interfaces, websites and software built for clients, with Kamit or as personal projects."}
         </p>
       </header>
 

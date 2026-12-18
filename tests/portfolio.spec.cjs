@@ -108,3 +108,38 @@ test("Digital marketing category and article tables work in both languages on mo
     await context.close();
   }
 });
+
+test("PI CARNET and KUMBA projects have bilingual cards and detail pages", async ({ browser }) => {
+  const projects = [
+    ["pi-carnet", "PI CARNET", "https://pi-carnet.ndiagandiaye.com/"],
+    ["kumba-annuaire", "KUMBA Annuaire", "https://annuaire.kumba.media/"],
+    ["kumba-jobs", "KUMBA Jobs", "https://jobs.kumba.media/"],
+    ["kumba-marches", "KUMBA Marchés", "https://marches.kumba.media/"],
+  ];
+
+  for (const [locale, prefix, searchLabel] of [
+    ["fr-FR", "", "Rechercher un projet"],
+    ["en-US", "/en", "Search projects"],
+  ]) {
+    const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto(prefix + "/projects");
+    const search = page.getByRole("searchbox", { name: searchLabel });
+    for (const [slug, title] of projects) {
+      await search.fill(title);
+      await expect(page.locator(`a[href="${prefix}/projects/${slug}"]`)).toHaveCount(1);
+    }
+    for (const [slug, title, url] of projects) {
+      const response = await page.goto(`${prefix}/projects/${slug}`);
+      expect(response.ok()).toBeTruthy();
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      await expect(page.locator(`a[href="${url}"]`).first()).toBeVisible();
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        "content", new RegExp(`/projects/covers/${slug}\\.webp$`)
+      );
+      const image = await context.request.get(`/projects/covers/${slug}.webp`);
+      expect(image.ok()).toBeTruthy();
+    }
+    await context.close();
+  }
+});

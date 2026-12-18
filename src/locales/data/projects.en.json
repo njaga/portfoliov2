@@ -155,6 +155,22 @@
     "title": "Teranga Deals",
     "description": "Owned Kamit Solutions product. Modern e-commerce platform designed for selling home appliances, IT equipment and electronics in Senegal. Built with Laravel 11, Livewire 3 and Tailwind CSS.\n- Product catalog with filters (category, brand, price)\n- Infinite scroll on the shop page\n- Product pages with variants and image gallery\n- Instant add-to-cart without page reload\n- Persistent shopping cart and multi-step checkout\n- Customer dashboard (order tracking, profile, claims, coupons)\n- Wave, Orange Money and cash-on-delivery payments\n- Admin panel with sales statistics\n- Inventory, order and promo code management\n- Delivery to Dakar & Senegal regions"
   },
+  "pi-carnet": {
+    "title": "PI CARNET",
+    "description": "I built PI CARNET to find my PI-SPI aliases and QR codes without switching between apps. It is an open-source, installable mobile web app that works without an account.\n\n**What it does**\n- Save and copy an alias, scan a QR code or import one from your photo library.\n- Organise entries with labels and mark frequently used codes as favourites.\n\n**How I built it**\n- QR decoding and storage happen on the device.\n- A local lock protects access, and encrypted backups can be exported and restored when switching phones.\n- The app organises codes; it does not initiate payments.\n\n[Source code on GitHub](https://github.com/njaga/pi-carnet) · [Why I built PI CARNET](/en/blog/le-bon-code)"
+  },
+  "kumba-annuaire": {
+    "title": "KUMBA Annuaire",
+    "description": "I built KUMBA Annuaire to make African businesses easier to find, even when customers do not know their names yet. Search starts with what someone needs: a service, a city or a country.\n\n- Public profiles with descriptions, services and available contact information.\n- Businesses can appear in multiple categories based on what they do.\n- Companies can request management access and update their listings.\n- Location and industry pages help customers discover relevant businesses."
+  },
+  "kumba-jobs": {
+    "title": "KUMBA Jobs",
+    "description": "I built KUMBA Jobs so that useful vacancies are less likely to go unnoticed simply because they were posted in the wrong place. It brings together jobs, internships and assignments across Africa.\n\n- Search by country, city, sector and opportunity type.\n- French and English navigation, with dedicated employer and sector pages.\n- Application instructions and links back to the original listing.\n- A recruiter workspace for publishing and managing listings."
+  },
+  "kumba-marches": {
+    "title": "KUMBA Marchés",
+    "description": "I built KUMBA Marchés to help businesses discover tenders earlier and spend less time searching across disconnected websites.\n\n- Public notices filtered by country, industry, procurement type and deadline.\n- Detail pages bring together the scope, key dates and the link to the official notice.\n- Country and industry pages help businesses find relevant opportunities.\n- Buyer and supplier workspaces are separate from the public catalogue."
+  },
   "kumba-media": {
     "title": "Kumba Media",
     "description": "Owned Kamit Solutions product. African and international news platform built with Laravel and Livewire. Automatically aggregates articles from RSS feeds and rewrites them using AI.\n- Automatic article aggregation from African and international RSS feeds\n- Content rewriting via Gemini (Google) and Mistral AI APIs\n- Modern reading interface with infinite scroll\n- Article categories and types system\n- Full admin interface with bulk actions\n- Article moderation and publishing\n- Automatic task scheduling"
